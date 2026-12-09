@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>親子好物＆飯店住宿團購優惠總覽</title>
+  <title>酪梨肉絲 RoliRosy 🥑 親子好物團購｜精選飯店・育兒好物</title>
   <!-- 引入 Tailwind CSS 與 PapaParse (讀取 Google Sheet CSV) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
@@ -15,11 +15,9 @@
       color: #333333;
       -webkit-tap-highlight-color: transparent;
     }
-    /* 隱藏橫向捲軸但保留滑動功能 */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     
-    /* 輪播圖片平滑捲動 */
     .carousel-track {
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
@@ -58,33 +56,43 @@
     <!-- 2. 個人品牌名片與社群導流區 -->
     <section class="bg-gradient-to-br from-amber-50 via-orange-50 to-rose-50 rounded-3xl p-5 border border-orange-100 shadow-sm">
       <div class="flex items-center gap-3.5 mb-3">
-        <!-- 頭像 (可替換成自己的圖片網址) -->
-        <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=AvocadoRose&backgroundColor=ffdfbf" alt="品牌頭像" class="w-16 h-16 rounded-full border-2 border-white shadow-md bg-white object-cover">
+        <!-- 頭像：請將 IG 大頭照命名為 avatar.jpg 上傳至 GitHub 同資料夾；若尚未上傳會自動顯示備用圖示 -->
+        <img 
+          src="./avatar.jpg" 
+          onerror="this.onerror=null; this.src='https://api.dicebear.com/7.x/adventurer/svg?seed=RoliRosyAvocado&backgroundColor=ffdfbf';" 
+          alt="酪梨肉絲 RoliRosy 頭像" 
+          class="w-16 h-16 rounded-full border-2 border-white shadow-md bg-white object-cover shrink-0"
+        >
         <div>
-          <div class="flex items-center gap-1.5">
-            <h1 class="text-lg font-black text-gray-900">親子旅遊＆好物團購嚴選</h1>
-          </div>
-          <p class="text-xs text-orange-600 font-bold mt-0.5">@rolirosy · 精選飯店住宿・親子育兒好物</p>
+          <h1 class="text-base sm:text-lg font-black text-gray-900 leading-snug">
+            酪梨肉絲 RoliRosy 🥑
+          </h1>
+          <p class="text-xs text-orange-600 font-bold mt-0.5">親子好物團購｜精選飯店・育兒好物</p>
         </div>
       </div>
       
-      <p class="text-xs text-gray-600 leading-relaxed mb-4">
-        幫爸媽把關高 CP 值親子飯店與實用育兒好物！所有團購皆由廠商／飯店直接收款與出貨，不經手任何金流，安心下單不踩雷 ✨
+      <p class="text-xs text-gray-600 leading-relaxed mb-3.5">
+        💬 想掌握第一手親子好物＆隱藏團購優惠？歡迎加入 VIP 社群與曬單社團！所有團購皆由廠商／飯店直接收款與出貨，不經手任何金流 ✨
       </p>
 
-      <!-- 社群傳送門 -->
-      <div class="grid grid-cols-4 gap-2 text-center">
-        <a href="https://www.instagram.com/rolirosy" target="_blank" class="bg-white hover:bg-orange-50 border border-orange-100 py-2 rounded-xl text-xs font-bold text-gray-700 shadow-xs transition">
-          📸 IG主頁
+      <!-- 社群傳送門 (5個專屬按鈕) -->
+      <div class="grid grid-cols-3 gap-2 text-center mb-2">
+        <a href="https://reurl.cc/yO47Ql" target="_blank" class="bg-emerald-500 hover:bg-emerald-600 text-white py-2 rounded-xl text-xs font-bold shadow-xs transition">
+          💬 VIP LINE 群
         </a>
-        <a href="#" target="_blank" class="bg-white hover:bg-orange-50 border border-orange-100 py-2 rounded-xl text-xs font-bold text-gray-700 shadow-xs transition">
-          💬 LINE社群
+        <a href="https://reurl.cc/j6YDgL" target="_blank" class="bg-amber-500 hover:bg-amber-600 text-white py-2 rounded-xl text-xs font-bold shadow-xs transition">
+          🎁 FB 曬單社團
         </a>
-        <a href="#" target="_blank" class="bg-white hover:bg-orange-50 border border-orange-100 py-2 rounded-xl text-xs font-bold text-gray-700 shadow-xs transition">
-          🎁 滿額曬單
+        <a href="https://www.instagram.com/rolirosy/" target="_blank" class="bg-white hover:bg-orange-50 border border-orange-200 py-2 rounded-xl text-xs font-bold text-gray-700 shadow-xs transition">
+          📸 Instagram
         </a>
-        <a href="#" target="_blank" class="bg-white hover:bg-orange-50 border border-orange-100 py-2 rounded-xl text-xs font-bold text-gray-700 shadow-xs transition">
-          📩 聯絡合作
+      </div>
+      <div class="grid grid-cols-2 gap-2 text-center">
+        <a href="https://www.facebook.com/profile.php?id=100040970862973" target="_blank" class="bg-white hover:bg-orange-50 border border-orange-200 py-2 rounded-xl text-xs font-bold text-gray-700 shadow-xs transition">
+          📘 Facebook 粉專
+        </a>
+        <a href="mailto:hello.rolirosy@gmail.com" class="bg-white hover:bg-orange-50 border border-orange-200 py-2 rounded-xl text-xs font-bold text-gray-700 shadow-xs transition">
+          ✉️ 聯絡合作信箱
         </a>
       </div>
     </section>
@@ -96,9 +104,9 @@
           <span class="bg-amber-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">📣 即將開團</span>
           <span id="upcoming-title" class="text-xs font-bold text-gray-800 line-clamp-1">超搶手親子飯店檔期預告</span>
         </div>
-        <p id="upcoming-date" class="text-[11px] text-amber-800 mt-1">加入 LINE 社群搶先接收開團通知與早鳥優惠！</p>
+        <p id="upcoming-date" class="text-[11px] text-amber-800 mt-1">加入 VIP LINE 群搶先接收開團通知與隱藏優惠！</p>
       </div>
-      <a href="#" target="_blank" class="shrink-0 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold px-3 py-2 rounded-xl shadow-xs transition">
+      <a href="https://reurl.cc/yO47Ql" target="_blank" class="shrink-0 bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold px-3 py-2 rounded-xl shadow-xs transition">
         搶先卡位
       </a>
     </section>
@@ -119,125 +127,72 @@
 
   <script>
     // ==========================================
-    // 【設定區】貼上你的 Google 試算表 CSV 發布網址
-    // 若留空 ""，系統會自動顯示下方的內建範例資料
+    // 已填入你的專屬 Google 試算表 CSV 發布網址
     // ==========================================
-    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQrhIXxNTRyP3qjpAgrDDutwUZCgzeIDm8vUYvzdHgh9Nc1mGpAQGz92HY5YU9YG1clS8dGyuq_bVDD/pub?output=csv";
+    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQVoUm5VTOjMegOM0Ii7pyNDSH9GFjvsiwGiMHfU6Y5UZ3jRaR53fSbUmL8bbkYqvtK_iob314BwR58/pub?output=csv";
 
-    // 內建範例資料 (模擬 Google 試算表欄位結構)
+    // 備用範例資料 (當試算表完全沒有資料或網路異常時顯示)
     const SAMPLE_DATA = [
       {
-        id: "item-1",
-        category: "飯店住宿優惠",
-        title: "宜蘭綠舞國際觀光飯店｜全台唯一日式庭園主題飯店",
-        startDate: "2026-12-07",
-        endDate: "2026-12-14",
+        id: "sample-1",
+        category: "精選好物",
+        title: "試算表連線準備中（請確認試算表第2列已填入資料）",
+        startDate: "2026-12-09",
+        endDate: "2026-12-31",
         images: [
-          "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=800&q=80"
+          "https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=800&q=80"
         ],
-        highlights: `🔴開團12/7～12/14！入住12/7～2027/3/26\n✅全台唯一日式庭園主題飯店，泡湯、萌寵、變裝一次體驗\n✅玥山景雙人房（2大送1位未滿12歲含早餐）平日$5,488起\n✅可限量升等高一階房型（訂房時自行選取），最多現賺近$2,000\n✅含早餐＋每日宵夜、萌寵互動、雙人滑索體驗\n✅週一～四加贈黑RuRu Cafe下午茶或味噌小火鍋\n⚠️訂房不用輸入日期人數，直接往下滑找房型`,
-        details: `【房型與平日價】\n• 玥山景雙人房（一大床或二小床）$5,488：2大送1位未滿12歲含早餐\n• 嵐四人客房（二中床）$7,988：4位不限年紀，未滿6歲免費\n\n【假日加價】\n• 旺日+$300、大旺日+$600、旺日假日+$1,500\n• 週六不適用加價優惠，+$2,500\n\n【加人加價（現場支付）】\n• 未滿6歲免費\n• 6～未滿12歲$990；加一單床$1,320\n• 12歲（含）以上$1,980（含一單床）\n\n【取消辦法】\n• 入住日14天前可免費取消或改期一次（改期後不可取消）\n• 飯店電話：03-960-3808\n⚠️本團不經手任何金流，一律由飯店代收款項`,
-        buyUrl: "https://example.com/hotel1",
-        mapUrl: "https://maps.google.com/?q=宜蘭綠舞國際觀光飯店"
-      },
-      {
-        id: "item-2",
-        category: "飯店住宿優惠",
-        title: "台中裕元花園酒店｜五星級親子住宿＋異想新樂園門票",
-        startDate: "2026-12-02",
-        endDate: "2026-12-09", // 設定為今天結團，展示倒數效果
-        images: [
-          "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=800&q=80"
-        ],
-        highlights: `🔴開團12/2～12/9！入住12/2～2027/2/28，五星級飯店稀有開團\n✅方案一｜一泊一食：豪華客房（2大送1小）平日$5,250起\n✅方案二｜早餐＋異想新樂園門票：平日$5,750起，假日門票不加價\n✅尊寵客房2大送2位未滿13歲含早餐，再帶1位未滿4歲免費\n✅寒假平日不加價！室內恆溫泳池＋兒童氣墊滑水道免費使用\n⚠️各方案不適用日期不同，請展開下方詳閱`,
-        details: `【方案房價（平日／週五／週六）】\n• 方案一 豪華客房（2大送1小）：$5,250 / $5,550 / $7,050\n• 方案二 豪華客房（含門票1張）：$5,750 / $6,050 / $7,550\n• 方案二 尊寵客房（含門票2張）：$7,350 / $7,650 / $9,150\n\n【入住須知】\n• 入住16:00／退房11:00；14:00起可先登記使用設施\n• 響應減塑，不提供瓶裝水及一次性盥洗用品\n• 入住日前4天（含）可免費取消或改期一次`,
-        buyUrl: "https://example.com/hotel2",
-        mapUrl: "https://maps.google.com/?q=台中裕元花園酒店"
-      },
-      {
-        id: "item-3",
-        category: "母嬰用品",
-        title: "NICONICO 全電壓真空熱水壺｜出國旅遊泡奶神器",
-        startDate: "2026-12-05",
-        endDate: "2026-12-12",
-        images: [
-          "https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=800&q=80",
-          "https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=80"
-        ],
-        highlights: `🔥帶小孩出門泡奶最怕沒熱水！全球通用全電壓100V-240V\n✅四段精準溫控（45°C泡奶 / 55°C / 85°C / 100°C沸騰）\n✅316醫療級不鏽鋼內膽，防燙雙層真空設計\n🔸 600ml輕巧隨行款 團購價 $1,280（原價$1,680）\n🔸 1.2L家庭大容量 團購價 $1,480（原價$1,980）`,
-        details: `【商品規格與保固】\n• 額定電壓：100V-240V 全球自動變壓（需自備轉接頭）\n• 煮沸時間：約 5-7 分鐘快速煮沸並自動跳保溫\n• 保固服務：台灣總代理原廠一年保固\n• 出貨時間：下單付款後 3 個工作天內依序出貨，本島免運`,
-        buyUrl: "https://example.com/kettle",
-        mapUrl: ""
-      },
-      {
-        id: "item-4",
-        category: "飯店住宿優惠",
-        title: "台東禾風新棧度假飯店｜賽車場、氣墊城堡、親子主題房",
-        startDate: "2026-12-10", // 明天開團
-        endDate: "2026-12-16",
-        images: [
-          "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=800&q=80"
-        ],
-        highlights: `⏰12/10 中午12 點準時開團！搶先卡位到明年6月\n✅台東熱門親子飯店：遊戲室、賽車場、氣墊城堡\n✅稻香雙人房$2,880起；全新米米親子房$3,980\n✅連住三天兩夜，總價再享95折`,
-        details: `【房型與價格】\n• 稻香雙人房 $2,880 / 禾風雙人房 $3,180\n• 水漾四人房 $3,680 / 全新米米親子房 $3,980\n• 每房加贈1位未滿12歲不佔床免費入住`,
-        buyUrl: "https://example.com/hotel3",
-        mapUrl: "https://maps.google.com/?q=台東禾風新棧度假飯店"
-      },
-      {
-        id: "item-5",
-        category: "生活用品",
-        title: "【已結團範例】日本超輕量折疊推車｜可登機秒收",
-        startDate: "2026-11-20",
-        endDate: "2026-11-28",
-        images: [
-          "https://images.unsplash.com/photo-1519689680058-324335c77eba?auto=format&fit=crop&w=800&q=80"
-        ],
-        highlights: `✅全車僅 5.2kg 單手秒收，可直接帶上飛機置物櫃\n✅四輪避震＋加寬座椅，睡著也能平躺`,
-        details: `本檔期已結束，歡迎加入 LINE 社群許願補貨開團！`,
-        buyUrl: "#",
+        highlights: `✅已成功綁定你的 Google 試算表網址\n✅請在試算表中填入第2列資料，重新整理網頁就會顯示喔！`,
+        details: `欄位名稱提醒：編號、分類、標題、開團日、結團日、圖片1網址、圖片2網址、圖片3網址、亮點摘要、詳細房價與規則、購買連結、Google地圖連結`,
+        buyUrl: "https://www.instagram.com/rolirosy/",
         mapUrl: ""
       }
     ];
 
-    // 全域狀態管理
     let allItems = [];
-    let currentStatusTab = 'active'; // 'active' 或 'ended'
+    let currentStatusTab = 'active';
     let currentCategory = '全部';
-    let favorites = JSON.parse(localStorage.getItem('groupbuy_favs') || '[]');
+    let favorites = JSON.parse(localStorage.getItem('rolirosy_favs') || '[]');
 
-    // 初始化
     document.addEventListener('DOMContentLoaded', () => {
       startMidnightCountdown();
       loadData();
     });
 
-    // 1. 讀取資料 (Google Sheet CSV 或 內建範例)
+    // 讀取 Google Sheet CSV 資料
     function loadData() {
-      if (SHEET_CSV_URL && SHEET_CSV_URL.trim() !== "https://docs.google.com/spreadsheets/d/e/2PACX-1vQVoUm5VTOjMegOM0Ii7pyNDSH9GFjvsiwGiMHfU6Y5UZ3jRaR53fSbUmL8bbkYqvtK_iob314BwR58/pub?output=csv") {
+      if (SHEET_CSV_URL && SHEET_CSV_URL.trim() !== "") {
         Papa.parse(SHEET_CSV_URL, {
           download: true,
           header: true,
           skipEmptyLines: true,
           complete: function(results) {
-            allItems = results.data.map((row, idx) => ({
-              id: row['編號'] || `row-${idx}`,
-              category: row['分類'] || '精選好物',
-              title: row['標題'] || '未命名團購',
-              startDate: (row['開團日'] || '').trim(),
-              endDate: (row['結團日'] || '').trim(),
-              images: [row['圖片1網址'], row['圖片2網址'], row['圖片3網址']].filter(Boolean),
-              highlights: row['亮點摘要'] || '',
-              details: row['詳細房價與規則'] || '',
-              buyUrl: row['購買連結'] || '#',
-              mapUrl: row['Google地圖連結'] || ''
-            }));
+            const parsed = results.data
+              .filter(row => row['標題'] && row['標題'].trim() !== '')
+              .map((row, idx) => ({
+                id: (row['編號'] || `row-${idx}`).trim(),
+                category: (row['分類'] || '精選好物').trim(),
+                title: (row['標題'] || '未命名團購').trim(),
+                startDate: formatDateStr(row['開團日']),
+                endDate: formatDateStr(row['結團日']),
+                images: [row['圖片1網址'], row['圖片2網址'], row['圖片3網址']]
+                  .map(url => (url || '').trim())
+                  .filter(Boolean),
+                highlights: row['亮點摘要'] || '',
+                details: row['詳細房價與規則'] || '',
+                buyUrl: (row['購買連結'] || '#').trim(),
+                mapUrl: (row['Google地圖連結'] || '').trim()
+              }));
+
+            if (parsed.length > 0) {
+              allItems = parsed;
+            } else {
+              allItems = SAMPLE_DATA;
+            }
             processAndRender();
           },
-          error: function() {
-            alert("Google 試算表讀取失敗，已切換為內建範例資料。");
+          error: function(err) {
+            console.error("CSV Load Error:", err);
             allItems = SAMPLE_DATA;
             processAndRender();
           }
@@ -248,9 +203,22 @@
       }
     }
 
-    // 2. 日期狀態計算與介面渲染
+    // 自動相容 2026/12/9 或 2026-12-09 格式
+    function formatDateStr(raw) {
+      if (!raw) return getTodayString();
+      const cleaned = raw.trim().replace(/\//g, '-');
+      const parts = cleaned.split('-');
+      if (parts.length === 3) {
+        const y = parts[0];
+        const m = parts[1].padStart(2, '0');
+        const d = parts[2].padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+      return cleaned;
+    }
+
     function processAndRender() {
-      const todayStr = getTodayString(); // YYYY-MM-DD
+      const todayStr = getTodayString();
       const todayDate = new Date(todayStr + "T00:00:00");
 
       let activeCount = 0;
@@ -274,20 +242,16 @@
           activeCount++;
 
           if (diffStartDays > 0) {
-            // 尚未開團（即將開團）
             item._badge = {
               text: diffStartDays === 1 ? '🚀 明天開團' : `⏰ ${diffStartDays}天後開團`,
               color: 'bg-purple-600 text-white'
             };
             if (!upcomingItem) upcomingItem = item;
           } else if (diffEndDays === 0) {
-            // 今天結團
             item._badge = { text: '🔥 今天結團', color: 'bg-red-600 text-white animate-pulse' };
           } else if (diffEndDays <= 3) {
-            // 倒數 3 天內
             item._badge = { text: `⏱ 剩 ${diffEndDays} 天`, color: 'bg-orange-500 text-white' };
           } else if (sinceStartDays <= 2) {
-            // 剛開團 2 天內
             item._badge = { text: '✨ NEW 新開團', color: 'bg-emerald-500 text-white' };
           } else {
             item._badge = { text: `⏱ 剩 ${diffEndDays} 天`, color: 'bg-amber-500 text-white' };
@@ -298,12 +262,11 @@
       document.getElementById('count-active').textContent = activeCount;
       document.getElementById('count-ended').textContent = endedCount;
 
-      // 顯示即將開團預告橫幅
       const banner = document.getElementById('upcoming-banner');
       if (upcomingItem) {
         banner.classList.remove('hidden');
         document.getElementById('upcoming-title').textContent = upcomingItem.title;
-        document.getElementById('upcoming-date').textContent = `預計 ${upcomingItem.startDate} 開團！加入 LINE 群搶先收通知`;
+        document.getElementById('upcoming-date').textContent = `預計 ${upcomingItem.startDate} 開團！加入 VIP LINE 群搶先收通知`;
       } else {
         banner.classList.add('hidden');
       }
@@ -312,7 +275,6 @@
       renderCards();
     }
 
-    // 3. 渲染分類膠囊按鈕
     function renderCategories() {
       const statusFiltered = allItems.filter(i => i._status === currentStatusTab);
       const cats = ['全部', '❤️ 我的收藏', ...new Set(statusFiltered.map(i => i.category))];
@@ -331,7 +293,6 @@
       }).join('');
     }
 
-    // 4. 渲染團購卡片
     function renderCards() {
       const container = document.getElementById('cards-container');
       let filtered = allItems.filter(i => i._status === currentStatusTab);
@@ -353,16 +314,14 @@
 
       container.innerHTML = filtered.map(item => {
         const isFav = favorites.includes(item.id);
-        const images = item.images.length > 0 ? item.images : ['https://placehold.co/800x500/FFF3E0/FF9800?text=No+Image'];
+        const images = item.images.length > 0 ? item.images : ['https://placehold.co/800x500/FFF3E0/FF9800?text=RoliRosy'];
         
-        // 輪播圖片 HTML
         const slidesHtml = images.map((img, idx) => `
           <div class="carousel-slide relative aspect-[16/10] bg-gray-100">
             <img src="${img}" alt="${item.title} 圖片${idx+1}" class="w-full h-full object-cover" loading="lazy">
           </div>
         `).join('');
 
-        // 左右切換箭頭 (超過1張圖才顯示)
         const navArrowsHtml = images.length > 1 ? `
           <button onclick="scrollCarousel('${item.id}', -1)" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center backdrop-blur-xs transition">‹</button>
           <button onclick="scrollCarousel('${item.id}', 1)" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/40 hover:bg-black/60 text-white flex items-center justify-center backdrop-blur-xs transition">›</button>
@@ -371,7 +330,6 @@
           </div>
         ` : '';
 
-        // 折疊詳細區 HTML
         const detailsHtml = item.details ? `
           <div class="mt-3 pt-3 border-t border-dashed border-orange-200">
             <button onclick="toggleDetails('${item.id}')" class="w-full flex items-center justify-between text-xs font-bold text-orange-600 bg-orange-50/80 hover:bg-orange-100/80 px-3.5 py-2.5 rounded-xl transition">
@@ -384,7 +342,6 @@
           </div>
         ` : '';
 
-        // 查看地圖按鈕
         const mapBtnHtml = item.mapUrl ? `
           <a href="${item.mapUrl}" target="_blank" class="px-3 py-2.5 rounded-xl border border-gray-200 hover:bg-gray-50 text-xs font-bold text-gray-700 flex items-center gap-1 transition">
             📍 地圖
@@ -393,18 +350,15 @@
 
         return `
           <article class="bg-white rounded-3xl overflow-hidden border border-orange-100 shadow-sm transition hover:shadow-md">
-            <!-- 多圖輪播區 -->
             <div class="relative group">
               <div id="track-${item.id}" class="carousel-track flex overflow-x-auto no-scrollbar">
                 ${slidesHtml}
               </div>
               
-              <!-- 狀態徽章 -->
               <span class="absolute top-3 left-3 ${item._badge.color} text-xs font-bold px-3 py-1 rounded-full shadow-sm">
                 ${item._badge.text}
               </span>
 
-              <!-- 分類標籤 -->
               <span class="absolute top-3 right-3 bg-white/90 backdrop-blur-xs text-gray-700 text-[11px] font-bold px-2.5 py-1 rounded-full shadow-xs">
                 ${item.category}
               </span>
@@ -412,23 +366,18 @@
               ${navArrowsHtml}
             </div>
 
-            <!-- 內容區 -->
             <div class="p-4 sm:p-5">
               <h2 class="text-base sm:text-lg font-black text-gray-900 leading-snug mb-2.5">
                 ${item.title}
               </h2>
 
-              <!-- 亮點條列區 -->
               <div class="text-xs sm:text-sm text-gray-700 leading-relaxed whitespace-pre-line space-y-1">
                 ${item.highlights}
               </div>
 
-              <!-- 展開全文折疊區 -->
               ${detailsHtml}
 
-              <!-- 底部行動按鈕列 -->
               <div class="mt-4 pt-3 border-t border-gray-100 flex items-center justify-between gap-2">
-                <!-- 愛心收藏按鈕 -->
                 <button onclick="toggleFavorite('${item.id}')" class="w-10 h-10 rounded-xl border ${isFav ? 'border-rose-200 bg-rose-50 text-rose-500' : 'border-gray-200 text-gray-400 hover:bg-gray-50'} flex items-center justify-center text-lg transition shrink-0" title="收藏此團購">
                   ${isFav ? '❤️' : '🤍'}
                 </button>
@@ -446,7 +395,6 @@
       }).join('');
     }
 
-    // 互動功能函式
     function switchStatusTab(tab) {
       currentStatusTab = tab;
       currentCategory = '全部';
@@ -496,11 +444,10 @@
       } else {
         favorites.push(id);
       }
-      localStorage.setItem('groupbuy_favs', JSON.stringify(favorites));
+      localStorage.setItem('rolirosy_favs', JSON.stringify(favorites));
       renderCards();
     }
 
-    // 每日午夜 23:59:59 結團倒數計時器
     function startMidnightCountdown() {
       const timerEl = document.getElementById('countdown-timer');
       function update() {
