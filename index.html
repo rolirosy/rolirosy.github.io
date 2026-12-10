@@ -168,7 +168,17 @@
     let favorites = JSON.parse(localStorage.getItem('rolirosy_favs') || '[]');
     let viewStats = {};
 
-    // 判斷是否為站長本人 (?me=1 開啟排除計數，?me=0 關閉)
+    // 標準化 ID（把 "01" 轉成 "1"，避免 Google 試算表吃掉前導零導致對不上）
+    function normalizeId(rawId) {
+      const s = String(rawId || '').trim();
+      return /^\d+$/.test(s) ? String(parseInt(s, 10)) : s;
+    }
+
+    function getItemStats(rawId) {
+      const norm = normalizeId(rawId);
+      return viewStats[norm] || viewStats[rawId] || { today: 0, total: 0 };
+    }
+
     function checkIsAdmin() {
       const params = new URLSearchParams(window.location.search);
       if (params.get('me') === '1') localStorage.setItem('rolirosy_is_admin', '1');
@@ -189,7 +199,6 @@
         document.getElementById('admin-badge').classList.remove('hidden');
       }
 
-      // 同一個分頁視窗不重複累加，且站長本人只讀取不 +1
       const alreadyCounted = sessionStorage.getItem('rolirosy_counted_site') === '1';
       const action = (!isAdmin && !alreadyCounted) ? 'hit' : 'view';
 
@@ -205,19 +214,20 @@
       }
     }
 
-    async function trackItemHit(itemId) {
-      if (!STATS_API_URL || !itemId || checkIsAdmin()) return;
-      const sessionKey = `rolirosy_hit_${itemId}`;
-      if (sessionStorage.getItem(sessionKey) === '1') return; // 同一訪客重複點同一項不灌水
+    async function trackItemHit(rawId) {
+      if (!STATS_API_URL || !rawId || checkIsAdmin()) return;
+      const normId = normalizeId(rawId);
+      const sessionKey = `rolirosy_hit_${normId}`;
+      if (sessionStorage.getItem(sessionKey) === '1') return;
       sessionStorage.setItem(sessionKey, '1');
 
-      if (!viewStats[itemId]) viewStats[itemId] = { today: 0, total: 0 };
-      viewStats[itemId].today += 1;
-      viewStats[itemId].total += 1;
-      updateSingleItemStatsUI(itemId);
+      if (!viewStats[normId]) viewStats[normId] = { today: 0, total: 0 };
+      viewStats[normId].today += 1;
+      viewStats[normId].total += 1;
+      updateSingleItemStatsUI(rawId);
 
       try {
-        const res = await fetch(`${STATS_API_URL}?action=hit&id=${encodeURIComponent(itemId)}&_t=${Date.now()}`);
+        const res = await fetch(`${STATS_API_URL}?action=hit&id=${encodeURIComponent(normId)}&_t=${Date.now()}`);
         const data = await res.json();
         if (data) {
           viewStats = data;
@@ -234,10 +244,10 @@
       document.getElementById('site-total-views').textContent = site.total.toLocaleString();
     }
 
-    function updateSingleItemStatsUI(id) {
-      const st = viewStats[id] || { today: 0, total: 0 };
-      const todayEl = document.getElementById(`stat-today-${id}`);
-      const totalEl = document.getElementById(`stat-total-${id}`);
+    function updateSingleItemStatsUI(rawId) {
+      const st = getItemStats(rawId);
+      const todayEl = document.getElementById(`stat-today-${rawId}`);
+      const totalEl = document.getElementById(`stat-total-${rawId}`);
       if (todayEl) todayEl.textContent = st.today.toLocaleString();
       if (totalEl) totalEl.textContent = st.total.toLocaleString();
     }
@@ -386,7 +396,7 @@
 
       container.innerHTML = filtered.map(item => {
         const isFav = favorites.includes(item.id);
-        const st = viewStats[item.id] || { today: 0, total: 0 };
+        const st = getItemStats(item.id);
         const images = item.images.length > 0 ? item.images : ['https://placehold.co/800x500/E3DDD5/5E4B3C?text=RoliRosy'];
         const slidesHtml = images.map((img, idx) => `<div class="carousel-slide relative aspect-[16/10] bg-[#E3DDD5]/40"><img src="${img}" alt="${item.title} 圖片${idx+1}" class="w-full h-full object-cover" loading="lazy"></div>`).join('');
         const navArrowsHtml = images.length > 1 ? `<button onclick="scrollCarousel('${item.id}', -1)" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#26211E]/50 hover:bg-[#26211E]/75 text-[#F5F3F0] flex items-center justify-center backdrop-blur-xs transition">‹</button><button onclick="scrollCarousel('${item.id}', 1)" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#26211E]/50 hover:bg-[#26211E]/75 text-[#F5F3F0] flex items-center justify-center backdrop-blur-xs transition">›</button><div class="absolute bottom-2.5 right-3 bg-[#26211E]/60 text-[#F5F3F0] text-[10px] px-2 py-0.5 rounded-full backdrop-blur-xs">滑動看更多 (${images.length}張)</div>` : '';
