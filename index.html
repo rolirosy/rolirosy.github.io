@@ -16,7 +16,7 @@
   <!-- LINE / Facebook / 社群連結預覽 (Open Graph) 設定 -->
   <meta property="og:title" content="酪梨肉絲 RoliRosy 🥑 親子好物團購｜精選飯店・育兒好物" />
   <meta property="og:description" content="想掌握第一手親子好物＆隱藏團購優惠？歡迎加入 VIP 社群與曬單社團！精選飯店、育兒好物限時團購中 ✨" />
-  <meta property="og:image" content="./avatar.jpg" />
+  <meta property="og:image" content="https://rolirosy.github.io/avatar.jpg" />
   <meta property="og:image:width" content="600" />
   <meta property="og:image:height" content="600" />
   <meta property="og:type" content="website" />
@@ -109,7 +109,7 @@
       </div>
 
       <!-- 全站公開瀏覽人數統計列 -->
-      <div class="pt-2.5 border-t border-[#A39182]/30 flex items-center justify-center gap-4 text-[11px] font-bold text-[#5E4B3C]">
+      <div class="pt-2.5 border-t border-[#A39182]/30 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] font-bold text-[#5E4B3C]">
         <span class="flex items-center gap-1">
           👀 今日瀏覽：<strong id="site-today-views" class="text-[#26211E] font-mono">--</strong> 人
         </span>
@@ -117,10 +117,11 @@
         <span class="flex items-center gap-1">
           ✨ 總累積瀏覽：<strong id="site-total-views" class="text-[#26211E] font-mono">--</strong> 人
         </span>
+        <span id="admin-badge" class="hidden bg-[#5E4B3C] text-[#F5F3F0] text-[10px] px-2 py-0.5 rounded-full">站長模式（不計數）</span>
       </div>
     </section>
 
-    <!-- 置頂搶卡位專區（尚未開團的商品自動集中置頂於此） -->
+    <!-- 置頂搶卡位專區 -->
     <section id="upcoming-section" class="hidden bg-[#E3DDD5]/65 border border-[#A39182]/50 rounded-3xl p-4 shadow-xs space-y-3">
       <div class="flex items-center justify-between">
         <div class="flex items-center gap-1.5">
@@ -139,7 +140,7 @@
       <div id="category-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
     </section>
 
-    <!-- 團購商品卡片列表（快結束的自動排最上面） -->
+    <!-- 團購商品卡片列表 -->
     <section id="cards-container" class="space-y-5">
       <div class="text-center py-12 text-[#A39182] text-sm">載入團購優惠中...</div>
     </section>
@@ -167,6 +168,14 @@
     let favorites = JSON.parse(localStorage.getItem('rolirosy_favs') || '[]');
     let viewStats = {};
 
+    // 判斷是否為站長本人 (?me=1 開啟排除計數，?me=0 關閉)
+    function checkIsAdmin() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('me') === '1') localStorage.setItem('rolirosy_is_admin', '1');
+      if (params.get('me') === '0') localStorage.removeItem('rolirosy_is_admin');
+      return localStorage.getItem('rolirosy_is_admin') === '1';
+    }
+
     document.addEventListener('DOMContentLoaded', () => {
       startMidnightCountdown();
       trackSiteView();
@@ -175,9 +184,19 @@
 
     async function trackSiteView() {
       if (!STATS_API_URL) return;
+      const isAdmin = checkIsAdmin();
+      if (isAdmin) {
+        document.getElementById('admin-badge').classList.remove('hidden');
+      }
+
+      // 同一個分頁視窗不重複累加，且站長本人只讀取不 +1
+      const alreadyCounted = sessionStorage.getItem('rolirosy_counted_site') === '1';
+      const action = (!isAdmin && !alreadyCounted) ? 'hit' : 'view';
+
       try {
-        const res = await fetch(`${STATS_API_URL}?action=hit&id=site_total`);
+        const res = await fetch(`${STATS_API_URL}?action=${action}&id=site_total&_t=${Date.now()}`);
         const data = await res.json();
+        if (action === 'hit') sessionStorage.setItem('rolirosy_counted_site', '1');
         viewStats = data || {};
         updateSiteStatsUI();
         updateAllItemStatsUI();
@@ -187,14 +206,18 @@
     }
 
     async function trackItemHit(itemId) {
-      if (!STATS_API_URL || !itemId) return;
+      if (!STATS_API_URL || !itemId || checkIsAdmin()) return;
+      const sessionKey = `rolirosy_hit_${itemId}`;
+      if (sessionStorage.getItem(sessionKey) === '1') return; // 同一訪客重複點同一項不灌水
+      sessionStorage.setItem(sessionKey, '1');
+
       if (!viewStats[itemId]) viewStats[itemId] = { today: 0, total: 0 };
       viewStats[itemId].today += 1;
       viewStats[itemId].total += 1;
       updateSingleItemStatsUI(itemId);
 
       try {
-        const res = await fetch(`${STATS_API_URL}?action=hit&id=${encodeURIComponent(itemId)}`);
+        const res = await fetch(`${STATS_API_URL}?action=hit&id=${encodeURIComponent(itemId)}&_t=${Date.now()}`);
         const data = await res.json();
         if (data) {
           viewStats = data;
@@ -206,7 +229,7 @@
     }
 
     function updateSiteStatsUI() {
-      const site = viewStats['site_total'] || { today: 1, total: 1 };
+      const site = viewStats['site_total'] || { today: 0, total: 0 };
       document.getElementById('site-today-views').textContent = site.today.toLocaleString();
       document.getElementById('site-total-views').textContent = site.total.toLocaleString();
     }
