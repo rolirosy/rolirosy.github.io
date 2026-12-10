@@ -4,6 +4,31 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>酪梨肉絲 RoliRosy 🥑 親子好物團購｜精選飯店・育兒好物</title>
+
+  <!-- APP 縮圖與分頁圖示設定 -->
+  <link rel="icon" type="image/jpeg" href="./avatar.jpg" />
+  <link rel="shortcut icon" href="./avatar.jpg" />
+  <link rel="apple-touch-icon" href="./avatar.jpg" />
+  <link rel="apple-touch-icon" sizes="152x152" href="./avatar.jpg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./avatar.jpg" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./avatar.jpg" />
+
+  <!-- LINE / Facebook / 社群連結預覽 (Open Graph) 設定 -->
+  <meta property="og:title" content="酪梨肉絲 RoliRosy 🥑 親子好物團購｜精選飯店・育兒好物" />
+  <meta property="og:description" content="想掌握第一手親子好物＆隱藏團購優惠？歡迎加入 VIP 社群與曬單社團！精選飯店、育兒好物限時團購中 ✨" />
+  <meta property="og:image" content="./avatar.jpg" />
+  <meta property="og:image:width" content="600" />
+  <meta property="og:image:height" content="600" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://rolirosy.github.io/" />
+
+  <!-- 手機 APP 模式與狀態列配色 -->
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="RoliRosy 🥑" />
+  <meta name="theme-color" content="#F5F3F0" />
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
@@ -140,7 +165,7 @@
 
     let allItems = [], currentStatusTab = 'active', currentCategory = '全部';
     let favorites = JSON.parse(localStorage.getItem('rolirosy_favs') || '[]');
-    let viewStats = {}; // 儲存從 Google Apps Script 抓回來的 { id: { today, total } }
+    let viewStats = {};
 
     document.addEventListener('DOMContentLoaded', () => {
       startMidnightCountdown();
@@ -148,12 +173,63 @@
       loadData();
     });
 
-    // 記錄全站瀏覽 +1 並取得所有項目的最新統計
     async function trackSiteView() {
       if (!STATS_API_URL) return;
       try {
-        const res = await fetch(`${STATS_API_URL}?action=hit&id=site_total`); const data = await res.json(); viewStats = data \vert{}\vert{} {}; updateSiteStatsUI(); updateAllItemStatsUI(); } catch (e) { console.warn("Stats fetch failed:", e); } }  // 記錄單一團購商品點擊熱度 +1 async function trackItemHit(itemId) { if (!STATS_API_URL \vert{}\vert{} !itemId) return; // 先在畫面上即時樂觀 +1 提升流暢度 if (!viewStats[itemId]) viewStats[itemId] = { today: 0, total: 0 }; viewStats[itemId].today += 1; viewStats[itemId].total += 1; updateSingleItemStatsUI(itemId);  try { const res = await fetch(`${STATS_API_URL}?action=hit&id=${encodeURIComponent(itemId)}`); const data = await res.json(); if (data) { viewStats = data; updateAllItemStatsUI(); } } catch (e) { console.warn("Item hit failed:", e); } }  function updateSiteStatsUI() { const site = viewStats['site_total'] \vert{}\vert{} { today: 1, total: 1 }; document.getElementById('site-today-views').textContent = site.today.toLocaleString(); document.getElementById('site-total-views').textContent = site.total.toLocaleString(); }  function updateSingleItemStatsUI(id) { const st = viewStats[id] \vert{}\vert{} { today: 0, total: 0 }; const todayEl = document.getElementById(`stat-today-${id}`);
-      const totalEl = document.getElementById(`stat-total-${id}`); if (todayEl) todayEl.textContent = st.today.toLocaleString(); if (totalEl) totalEl.textContent = st.total.toLocaleString(); }  function updateAllItemStatsUI() { allItems.forEach(item => updateSingleItemStatsUI(item.id)); }  function loadData() { if (SHEET_CSV_URL && SHEET_CSV_URL.trim() !== "") { Papa.parse(SHEET_CSV_URL, { download: true, header: true, skipEmptyLines: true, complete: function(results) { const parsed = results.data.filter(row => row['標題'] && row['標題'].trim() !== '').map((row, idx) => ({ id: (row['編號'] \vert{}\vert{} `row-${idx}`).trim(),
+        const res = await fetch(`${STATS_API_URL}?action=hit&id=site_total`);
+        const data = await res.json();
+        viewStats = data || {};
+        updateSiteStatsUI();
+        updateAllItemStatsUI();
+      } catch (e) {
+        console.warn("Stats fetch failed:", e);
+      }
+    }
+
+    async function trackItemHit(itemId) {
+      if (!STATS_API_URL || !itemId) return;
+      if (!viewStats[itemId]) viewStats[itemId] = { today: 0, total: 0 };
+      viewStats[itemId].today += 1;
+      viewStats[itemId].total += 1;
+      updateSingleItemStatsUI(itemId);
+
+      try {
+        const res = await fetch(`${STATS_API_URL}?action=hit&id=${encodeURIComponent(itemId)}`);
+        const data = await res.json();
+        if (data) {
+          viewStats = data;
+          updateAllItemStatsUI();
+        }
+      } catch (e) {
+        console.warn("Item hit failed:", e);
+      }
+    }
+
+    function updateSiteStatsUI() {
+      const site = viewStats['site_total'] || { today: 1, total: 1 };
+      document.getElementById('site-today-views').textContent = site.today.toLocaleString();
+      document.getElementById('site-total-views').textContent = site.total.toLocaleString();
+    }
+
+    function updateSingleItemStatsUI(id) {
+      const st = viewStats[id] || { today: 0, total: 0 };
+      const todayEl = document.getElementById(`stat-today-${id}`);
+      const totalEl = document.getElementById(`stat-total-${id}`);
+      if (todayEl) todayEl.textContent = st.today.toLocaleString();
+      if (totalEl) totalEl.textContent = st.total.toLocaleString();
+    }
+
+    function updateAllItemStatsUI() {
+      allItems.forEach(item => updateSingleItemStatsUI(item.id));
+    }
+
+    function loadData() {
+      if (SHEET_CSV_URL && SHEET_CSV_URL.trim() !== "") {
+        Papa.parse(SHEET_CSV_URL, {
+          download: true, header: true, skipEmptyLines: true,
+          complete: function(results) {
+            const parsed = results.data.filter(row => row['標題'] && row['標題'].trim() !== '').map((row, idx) => ({
+              id: (row['編號'] || `row-${idx}`).trim(),
               category: (row['分類'] || '精選好物').trim(),
               title: (row['標題'] || '未命名團購').trim(),
               startDate: formatDateStr(row['開團日']),
@@ -176,7 +252,32 @@
       if (!raw) return getTodayString();
       const cleaned = raw.trim().replace(/\//g, '-');
       const parts = cleaned.split('-');
-      return parts.length === 3 ? `${parts[0]}-${parts[1].padStart(2, '0')}-${parts[2].padStart(2, '0')}` : cleaned; }  function processAndRender() { const todayDate = new Date(getTodayString() + "T00:00:00"); let activeCount = 0, endedCount = 0; const upcomingItems = [];  allItems.forEach(item => { const start = new Date(item.startDate + "T00:00:00"); const end = new Date(item.endDate + "T23:59:59"); const diffStartDays = Math.ceil((start - todayDate) / 86400000); const diffEndDays = Math.floor((end - todayDate) / 86400000); const sinceStartDays = Math.floor((todayDate - start) / 86400000);  item._startMs = start.getTime(); item._endMs = end.getTime();  if (todayDate > end) { item._status = 'ended'; item._badge = { text: '已結團', color: 'bg-[#A39182] text-[#F5F3F0]' }; endedCount++; } else if (diffStartDays > 0) { item._status = 'upcoming'; item._badge = { text: diffStartDays === 1 ? '🚀 明天開團' : `⏰ ${diffStartDays}天後開團`,
+      return parts.length === 3 ? `${parts[0]}-${parts[1].padStart(2, '0')}-${parts[2].padStart(2, '0')}` : cleaned;
+    }
+
+    function processAndRender() {
+      const todayDate = new Date(getTodayString() + "T00:00:00");
+      let activeCount = 0, endedCount = 0;
+      const upcomingItems = [];
+
+      allItems.forEach(item => {
+        const start = new Date(item.startDate + "T00:00:00");
+        const end = new Date(item.endDate + "T23:59:59");
+        const diffStartDays = Math.ceil((start - todayDate) / 86400000);
+        const diffEndDays = Math.floor((end - todayDate) / 86400000);
+        const sinceStartDays = Math.floor((todayDate - start) / 86400000);
+
+        item._startMs = start.getTime();
+        item._endMs = end.getTime();
+
+        if (todayDate > end) {
+          item._status = 'ended';
+          item._badge = { text: '已結團', color: 'bg-[#A39182] text-[#F5F3F0]' };
+          endedCount++;
+        } else if (diffStartDays > 0) {
+          item._status = 'upcoming';
+          item._badge = {
+            text: diffStartDays === 1 ? '🚀 明天開團' : `⏰ ${diffStartDays}天後開團`,
             color: 'bg-[#5E4B3C] text-[#F5F3F0]'
           };
           upcomingItems.push(item);
@@ -186,79 +287,6 @@
           if (diffEndDays === 0) {
             item._badge = { text: '🔥 今天結團', color: 'bg-[#26211E] text-[#F5F3F0] animate-pulse' };
           } else if (diffEndDays <= 3) {
-            item._badge = { text: `⏱ 剩 ${diffEndDays} 天`, color: 'bg-[#5E4B3C] text-[#F5F3F0]' }; } else if (sinceStartDays <= 2) { item._badge = { text: '✨ NEW 新開團', color: 'bg-[#A39182] text-white' }; } else { item._badge = { text: `⏱ 剩 ${diffEndDays} 天`, color: 'bg-[#A39182] text-white' };
-          }
-        }
-      });
-
-      document.getElementById('count-active').textContent = activeCount;
-      document.getElementById('count-ended').textContent = endedCount;
-
-      const upcomingSection = document.getElementById('upcoming-section');
-      const upcomingList = document.getElementById('upcoming-list');
-      if (upcomingItems.length > 0 && currentStatusTab === 'active') {
-        upcomingItems.sort((a, b) => a._startMs - b._startMs);
-        upcomingSection.classList.remove('hidden');
-        document.getElementById('count-upcoming').textContent = upcomingItems.length;
-        upcomingList.innerHTML = upcomingItems.map(item => {
-          const thumb = item.images.length > 0 ? item.images[0] : 'https://placehold.co/200x200/E3DDD5/5E4B3C?text=RoliRosy';
-          return `
-            <div class="bg-[#F5F3F0] rounded-2xl p-3 border border-[#A39182]/30 shadow-2xs flex items-center gap-3">
-              <img src="${thumb}" alt="${item.title}" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-[#E3DDD5]">
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-1.5 mb-1">
-                  <span class="${item._badge.color} text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">${item._badge.text}</span>
-                  <span class="text-[11px] text-[#5E4B3C] font-medium truncate">${item.startDate} 開團</span>
-                </div>
-                <h3 class="text-xs sm:text-sm font-black text-[#26211E] line-clamp-1">${item.title}</h3>
-                <p class="text-[11px] text-[#26211E]/70 line-clamp-1 mt-0.5">${item.highlights.replace(/\n/g, ' ')}</p>
-              </div>
-              <a href="https://reurl.cc/yO47Ql" onclick="trackItemHit('${item.id}')" target="_blank" class="shrink-0 bg-[#5E4B3C] hover:bg-[#26211E] text-[#F5F3F0] text-xs font-black px-3 py-2 rounded-xl shadow-2xs transition">
-                搶卡位
-              </a>
-            </div>
-          `;
-        }).join('');
-      } else {
-        upcomingSection.classList.add('hidden');
-      }
-
-      renderCategories();
-      renderCards();
-    }
-
-    function renderCategories() {
-      const statusFiltered = allItems.filter(i => i._status === currentStatusTab);
-      const cats = ['全部', '🤍 我的收藏', ...new Set(statusFiltered.map(i => i.category))];
-      document.getElementById('category-bar').innerHTML = cats.map(cat => {
-        const isActive = currentCategory === cat;
-        const activeClass = isActive 
-          ? 'bg-[#26211E] text-[#F5F3F0] border-[#26211E] shadow-xs' 
-          : 'bg-white text-[#5E4B3C] border-[#E3DDD5] hover:bg-[#E3DDD5]/60';
-        return `<button onclick="selectCategory('${cat}')" class="shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border transition ${activeClass}">${cat}</button>`;
-      }).join('');
-    }
-
-    function renderCards() {
-      const container = document.getElementById('cards-container');
-      let filtered = allItems.filter(i => i._status === currentStatusTab);
-      if (currentCategory === '🤍 我的收藏') filtered = filtered.filter(i => favorites.includes(i.id));
-      else if (currentCategory !== '全部') filtered = filtered.filter(i => i.category === currentCategory);
-
-      if (currentStatusTab === 'active') {
-        filtered.sort((a, b) => a._endMs - b._endMs);
-      } else {
-        filtered.sort((a, b) => b._endMs - a._endMs);
-      }
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="bg-white rounded-3xl p-10 text-center border border-[#E3DDD5]"><p class="text-[#A39182] text-sm">目前這個分類沒有相關團購項目喔 🙈</p></div>`;
-        return;
-      }
-
-      container.innerHTML = filtered.map(item => {
-        const isFav = favorites.includes(item.id);
-        const st = viewStats[item.id] || { today: 0, total: 0 };
-        const images = item.images.length > 0 ? item.images : ['https://placehold.co/800x500/E3DDD5/5E4B3C?text=RoliRosy'];
-        const slidesHtml = images.map((img, idx) => `<div class="carousel-slide relative aspect-[16/10] bg-[#E3DDD5]/40"><img src="${img}" alt="${item.title} 圖片${idx+1}" class="w-full h-full object-cover" loading="lazy"></div>`).join('');
-        const navArrowsHtml = images.length > 1 ? `<button onclick="scrollCarousel('${item.id}', -1)" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8
+            item._badge = { text: `⏱ 剩 ${diffEndDays} 天`, color: 'bg-[#5E4B3C] text-[#F5F3F0]' };
+          } else if (sinceStartDays <= 2) {
+            item._badge = { text: '✨ NEW 新開團', color: 'bg-[#A39182] text-
