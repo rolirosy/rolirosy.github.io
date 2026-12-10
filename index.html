@@ -56,7 +56,7 @@
 
   <!-- 頂部導覽與結團倒數 -->
   <header class="sticky top-0 z-40 bg-[#F5F3F0]/95 backdrop-blur-md border-b border-[#E3DDD5] shadow-xs">
-    <div class="max-w-lg mx-auto px-4 py-2.5 flex items-center justify-between">
+    <div class="max-w-xl mx-auto px-3.5 py-2.5 flex items-center justify-between">
       <div class="flex bg-[#E3DDD5]/70 p-1 rounded-full border border-[#A39182]/30">
         <button id="tab-active" onclick="switchStatusTab('active')" class="px-3.5 py-1 rounded-full text-xs font-bold bg-[#5E4B3C] text-[#F5F3F0] shadow-xs transition">
           🔥 開團中 (<span id="count-active">0</span>)
@@ -72,10 +72,10 @@
     </div>
   </header>
 
-  <main class="max-w-lg mx-auto px-4 pt-4 space-y-4">
+  <main class="max-w-xl mx-auto px-3.5 pt-4 space-y-4">
 
     <!-- 個人品牌名片與社群連結 -->
-    <section class="bg-[#E3DDD5]/80 rounded-3xl p-5 border border-[#A39182]/35 shadow-xs">
+    <section class="bg-[#E3DDD5]/80 rounded-3xl p-4 sm:p-5 border border-[#A39182]/35 shadow-xs">
       <div class="flex items-center gap-3.5 mb-3">
         <img src="./avatar.jpg" onerror="this.onerror=null; this.src='https://api.dicebear.com/7.x/adventurer/svg?seed=RoliRosyAvocado&backgroundColor=e3ddd5';" alt="酪梨肉絲 RoliRosy 頭像" class="w-16 h-16 rounded-full border-2 border-[#F5F3F0] shadow-sm bg-[#F5F3F0] object-cover shrink-0">
         <div>
@@ -136,16 +136,36 @@
     </section>
 
     <!-- 分類篩選列 -->
-    <section class="sticky top-[52px] z-30 bg-[#F5F3F0]/95 backdrop-blur-sm py-2 -mx-4 px-4">
+    <section class="sticky top-[52px] z-30 bg-[#F5F3F0]/95 backdrop-blur-sm py-2 -mx-3.5 px-3.5">
       <div id="category-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
     </section>
 
-    <!-- 團購商品卡片列表 -->
-    <section id="cards-container" class="space-y-5">
-      <div class="text-center py-12 text-[#A39182] text-sm">載入團購優惠中...</div>
+    <!-- 團購商品格子列表（一行兩個團購 grid-cols-2） -->
+    <section id="cards-container" class="grid grid-cols-2 gap-3 sm:gap-4">
+      <div class="col-span-2 text-center py-12 text-[#A39182] text-sm">載入團購優惠中...</div>
     </section>
 
   </main>
+
+  <!-- 單品詳細內容彈出視窗（點擊格子卡片或「詳情」時展開完整圖文與多張圖片輪播） -->
+  <div id="item-modal" class="fixed inset-0 z-50 hidden bg-[#26211E]/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeModalOnBackdrop(event)">
+    <div class="bg-white w-full max-w-lg max-h-[88vh] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col shadow-2xl border border-[#E3DDD5]">
+      <!-- 彈窗頂部列 -->
+      <div class="px-4 py-3 bg-[#F5F3F0] border-b border-[#E3DDD5] flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <span id="modal-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full"></span>
+          <span id="modal-category" class="text-xs font-bold text-[#5E4B3C]"></span>
+        </div>
+        <button onclick="closeItemModal()" class="w-8 h-8 rounded-full bg-[#E3DDD5] hover:bg-[#A39182] text-[#26211E] hover:text-white flex items-center justify-center font-bold text-sm transition">✕</button>
+      </div>
+
+      <!-- 彈窗可捲動內容區 -->
+      <div id="modal-body" class="overflow-y-auto flex-1"></div>
+
+      <!-- 彈窗底部固定下單按鈕列 -->
+      <div id="modal-footer" class="p-3.5 bg-[#F5F3F0] border-t border-[#E3DDD5] flex items-center justify-between gap-2 shrink-0"></div>
+    </div>
+  </div>
 
   <script>
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQVoUm5VTOjMegOM0Ii7pyNDSH9GFjvsiwGiMHfU6Y5UZ3jRaR53fSbUmL8bbkYqvtK_iob314BwR58/pub?gid=1062990159&single=true&output=csv";
@@ -167,8 +187,8 @@
     let allItems = [], currentStatusTab = 'active', currentCategory = '全部';
     let favorites = JSON.parse(localStorage.getItem('rolirosy_favs') || '[]');
     let viewStats = {};
+    let activeModalItemId = null;
 
-    // 標準化 ID（把 "01" 轉成 "1"，避免 Google 試算表吃掉前導零導致對不上）
     function normalizeId(rawId) {
       const s = String(rawId || '').trim();
       return /^\d+$/.test(s) ? String(parseInt(s, 10)) : s;
@@ -250,6 +270,13 @@
       const totalEl = document.getElementById(`stat-total-${rawId}`);
       if (todayEl) todayEl.textContent = st.today.toLocaleString();
       if (totalEl) totalEl.textContent = st.total.toLocaleString();
+
+      if (activeModalItemId === rawId) {
+        const mToday = document.getElementById('modal-stat-today');
+        const mTotal = document.getElementById('modal-stat-total');
+        if (mToday) mToday.textContent = st.today.toLocaleString();
+        if (mTotal) mTotal.textContent = st.total.toLocaleString();
+      }
     }
 
     function updateAllItemStatsUI() {
@@ -322,7 +349,7 @@
           } else if (diffEndDays <= 3) {
             item._badge = { text: `⏱ 剩 ${diffEndDays} 天`, color: 'bg-[#5E4B3C] text-[#F5F3F0]' };
           } else if (sinceStartDays <= 2) {
-            item._badge = { text: '✨ NEW 新開團', color: 'bg-[#A39182] text-white' };
+            item._badge = { text: '✨ NEW', color: 'bg-[#A39182] text-white' };
           } else {
             item._badge = { text: `⏱ 剩 ${diffEndDays} 天`, color: 'bg-[#A39182] text-white' };
           }
@@ -342,7 +369,7 @@
           const thumb = item.images.length > 0 ? item.images[0] : 'https://placehold.co/200x200/E3DDD5/5E4B3C?text=RoliRosy';
           return `
             <div class="bg-[#F5F3F0] rounded-2xl p-3 border border-[#A39182]/30 shadow-2xs flex items-center gap-3">
-              <img src="${thumb}" alt="${item.title}" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-[#E3DDD5]">
+              <img src="${thumb}" alt="${item.title}" class="w-14 h-14 rounded-xl object-cover shrink-0 bg-[#E3DDD5]">
               <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-1.5 mb-1">
                   <span class="${item._badge.color} text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">${item._badge.text}</span>
@@ -377,6 +404,7 @@
       }).join('');
     }
 
+    // 渲染雙欄格子狀卡片（一行兩個團購）
     function renderCards() {
       const container = document.getElementById('cards-container');
       let filtered = allItems.filter(i => i._status === currentStatusTab);
@@ -390,62 +418,121 @@
       }
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="bg-white rounded-3xl p-10 text-center border border-[#E3DDD5]"><p class="text-[#A39182] text-sm">目前這個分類沒有相關團購項目喔 🙈</p></div>`;
+        container.innerHTML = `<div class="col-span-2 bg-white rounded-3xl p-10 text-center border border-[#E3DDD5]"><p class="text-[#A39182] text-sm">目前這個分類沒有相關團購項目喔 🙈</p></div>`;
         return;
       }
 
       container.innerHTML = filtered.map(item => {
         const isFav = favorites.includes(item.id);
         const st = getItemStats(item.id);
-        const images = item.images.length > 0 ? item.images : ['https://placehold.co/800x500/E3DDD5/5E4B3C?text=RoliRosy'];
-        const slidesHtml = images.map((img, idx) => `<div class="carousel-slide relative aspect-[16/10] bg-[#E3DDD5]/40"><img src="${img}" alt="${item.title} 圖片${idx+1}" class="w-full h-full object-cover" loading="lazy"></div>`).join('');
-        const navArrowsHtml = images.length > 1 ? `<button onclick="scrollCarousel('${item.id}', -1)" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#26211E]/50 hover:bg-[#26211E]/75 text-[#F5F3F0] flex items-center justify-center backdrop-blur-xs transition">‹</button><button onclick="scrollCarousel('${item.id}', 1)" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#26211E]/50 hover:bg-[#26211E]/75 text-[#F5F3F0] flex items-center justify-center backdrop-blur-xs transition">›</button><div class="absolute bottom-2.5 right-3 bg-[#26211E]/60 text-[#F5F3F0] text-[10px] px-2 py-0.5 rounded-full backdrop-blur-xs">滑動看更多 (${images.length}張)</div>` : '';
-        
-        const detailsHtml = item.details ? `
-          <div class="mt-3 pt-3 border-t border-dashed border-[#E3DDD5]">
-            <button onclick="toggleDetails('${item.id}')" class="w-full flex items-center justify-between text-xs font-bold text-[#5E4B3C] bg-[#E3DDD5]/65 hover:bg-[#E3DDD5] px-3.5 py-2.5 rounded-xl transition">
-              <span>📋 詳細規格 / 優惠＆注意事項</span>
-              <span id="arrow-${item.id}" class="transition-transform duration-200">展開全文 ▾</span>
-            </button>
-            <div id="detail-box-${item.id}" class="hidden mt-2.5 bg-[#F5F3F0] rounded-xl p-3.5 text-xs text-[#26211E]/90 leading-relaxed whitespace-pre-line border border-[#E3DDD5]">${item.details}</div>
-          </div>` : '';
-          
-        const mapBtnHtml = item.mapUrl ? `<a href="${item.mapUrl}" target="_blank" class="px-3 py-2.5 rounded-xl border border-[#E3DDD5] hover:bg-[#F5F3F0] text-xs font-bold text-[#5E4B3C] flex items-center gap-1 transition">📍 地圖</a>` : '';
+        const mainImg = item.images.length > 0 ? item.images[0] : 'https://placehold.co/600x600/E3DDD5/5E4B3C?text=RoliRosy';
+        const multiImgBadge = item.images.length > 1 ? `<span class="absolute bottom-2 right-2 bg-[#26211E]/65 text-[#F5F3F0] text-[10px] font-bold px-1.5 py-0.5 rounded-md backdrop-blur-xs">📷 ${item.images.length}</span>` : '';
 
         return `
-          <article class="bg-white rounded-3xl overflow-hidden border border-[#E3DDD5] shadow-xs transition hover:shadow-md">
-            <div class="relative group">
-              <div id="track-${item.id}" class="carousel-track flex overflow-x-auto no-scrollbar">${slidesHtml}</div>
-              <span class="absolute top-3 left-3 ${item._badge.color} text-xs font-bold px-3 py-1 rounded-full shadow-xs">${item._badge.text}</span>
-              <span class="absolute top-3 right-3 bg-[#F5F3F0]/95 backdrop-blur-xs text-[#5E4B3C] border border-[#E3DDD5] text-[11px] font-bold px-2.5 py-1 rounded-full shadow-2xs">${item.category}</span>
-              ${navArrowsHtml}
+          <article class="bg-white rounded-2xl overflow-hidden border border-[#E3DDD5] shadow-xs hover:shadow-md transition flex flex-col">
+            <!-- 上方方形主圖（點擊打開完整介紹彈窗） -->
+            <div onclick="openItemModal('${item.id}')" class="relative aspect-square bg-[#E3DDD5]/40 cursor-pointer overflow-hidden group">
+              <img src="${mainImg}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy">
+              <span class="absolute top-2 left-2 ${item._badge.color} text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs">${item._badge.text}</span>
+              <button onclick="event.stopPropagation(); toggleFavorite('${item.id}')" class="absolute top-2 right-2 w-7 h-7 rounded-full bg-white/90 backdrop-blur-xs shadow-xs flex items-center justify-center text-xs transition hover:scale-110" title="收藏此團購">
+                ${isFav ? '🤎' : '🤍'}
+              </button>
+              ${multiImgBadge}
             </div>
-            <div class="p-4 sm:p-5">
-              <h2 class="text-base sm:text-lg font-black text-[#26211E] leading-snug mb-1.5">${item.title}</h2>
-              
-              <!-- 單品公開瀏覽熱度標籤 -->
-              <div class="inline-flex items-center gap-2 bg-[#F5F3F0] border border-[#E3DDD5] px-2.5 py-1 rounded-lg text-[11px] font-bold text-[#5E4B3C] mb-3">
-                <span>🔥 今日 <strong id="stat-today-${item.id}" class="text-[#26211E] font-mono">${st.today.toLocaleString()}</strong> 人關注</span>
-                <span class="text-[#A39182]">·</span>
-                <span>累積 <strong id="stat-total-${item.id}" class="text-[#26211E] font-mono">${st.total.toLocaleString()}</strong> 次瀏覽</span>
+
+            <!-- 下方精簡資訊與雙按鈕區 -->
+            <div class="p-3 flex-1 flex flex-col justify-between">
+              <div onclick="openItemModal('${item.id}')" class="cursor-pointer">
+                <div class="flex items-center justify-between gap-1 mb-1">
+                  <span class="text-[10px] font-bold text-[#A39182] truncate">${item.category}</span>
+                  <span class="text-[10px] font-bold text-[#5E4B3C] shrink-0">🔥 <span id="stat-today-${item.id}">${st.today}</span> / <span id="stat-total-${item.id}">${st.total}</span></span>
+                </div>
+                <h2 class="text-xs sm:text-sm font-black text-[#26211E] leading-snug line-clamp-2 mb-1.5">${item.title}</h2>
+                <p class="text-[11px] text-[#26211E]/75 leading-relaxed line-clamp-2 whitespace-pre-line">${item.highlights}</p>
               </div>
 
-              <div class="text-xs sm:text-sm text-[#26211E]/85 leading-relaxed whitespace-pre-line space-y-1">${item.highlights}</div>
-              ${detailsHtml}
-              <div class="mt-4 pt-3 border-t border-[#E3DDD5]/60 flex items-center justify-between gap-2">
-                <button onclick="toggleFavorite('${item.id}')" class="w-10 h-10 rounded-xl border ${isFav ? 'border-[#5E4B3C] bg-[#E3DDD5] text-[#5E4B3C]' : 'border-[#E3DDD5] text-[#A39182] hover:bg-[#F5F3F0]'} flex items-center justify-center text-base transition shrink-0" title="收藏此團購">
-                  ${isFav ? '🤎' : '🤍'}
+              <!-- 底部雙按鈕：看詳情 + 搶購 -->
+              <div class="mt-3 pt-2.5 border-t border-[#E3DDD5]/60 flex items-center gap-1.5">
+                <button onclick="openItemModal('${item.id}')" class="px-2.5 py-2 rounded-xl bg-[#F5F3F0] hover:bg-[#E3DDD5] text-[#5E4B3C] border border-[#E3DDD5] text-[11px] font-bold transition shrink-0">
+                  詳情
                 </button>
-                <div class="flex items-center gap-2 flex-1 justify-end">
-                  ${mapBtnHtml}
-                  <a href="${item.buyUrl}" onclick="trackItemHit('${item.id}')" target="_blank" class="flex-1 sm:flex-initial text-center bg-[#5E4B3C] hover:bg-[#26211E] text-[#F5F3F0] text-xs sm:text-sm font-black px-5 py-2.5 rounded-xl shadow-xs transition">
-                    ${item._status === 'ended' ? '查看原連結' : '立即搶購 / 訂房 ➔'}
-                  </a>
-                </div>
+                <a href="${item.buyUrl}" onclick="trackItemHit('${item.id}')" target="_blank" class="flex-1 text-center bg-[#5E4B3C] hover:bg-[#26211E] text-[#F5F3F0] text-[11px] font-black py-2 px-2 rounded-xl shadow-2xs transition truncate">
+                  ${item._status === 'ended' ? '原連結' : '立即搶購 ➔'}
+                </a>
               </div>
             </div>
           </article>`;
       }).join('');
+    }
+
+    // 打開單品完整介紹彈窗
+    function openItemModal(id) {
+      const item = allItems.find(i => i.id === id);
+      if (!item) return;
+
+      activeModalItemId = id;
+      trackItemHit(id); // 點進看完整詳情自動計入該商品熱度
+
+      const st = getItemStats(id);
+      const isFav = favorites.includes(id);
+      const images = item.images.length > 0 ? item.images : ['https://placehold.co/800x500/E3DDD5/5E4B3C?text=RoliRosy'];
+
+      const badgeEl = document.getElementById('modal-badge');
+      badgeEl.className = `${item._badge.color} text-[11px] font-bold px-2.5 py-0.5 rounded-full`;
+      badgeEl.textContent = item._badge.text;
+      document.getElementById('modal-category').textContent = item.category;
+
+      const slidesHtml = images.map((img, idx) => `<div class="carousel-slide relative aspect-[16/10] bg-[#E3DDD5]/40"><img src="${img}" alt="${item.title} 圖片${idx+1}" class="w-full h-full object-cover"></div>`).join('');
+      const navArrowsHtml = images.length > 1 ? `<button onclick="scrollCarousel('modal', -1)" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#26211E]/55 hover:bg-[#26211E]/80 text-[#F5F3F0] flex items-center justify-center transition">‹</button><button onclick="scrollCarousel('modal', 1)" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#26211E]/55 hover:bg-[#26211E]/80 text-[#F5F3F0] flex items-center justify-center transition">›</button><div class="absolute bottom-2.5 right-3 bg-[#26211E]/65 text-[#F5F3F0] text-[10px] px-2 py-0.5 rounded-full">滑動看更多 (${images.length}張)</div>` : '';
+
+      const detailsSection = item.details ? `
+        <div class="mt-4 pt-3.5 border-t border-dashed border-[#E3DDD5]">
+          <div class="text-xs font-black text-[#5E4B3C] mb-2">📋 詳細規格 / 優惠＆注意事項</div>
+          <div class="bg-[#F5F3F0] rounded-2xl p-3.5 text-xs text-[#26211E]/90 leading-relaxed whitespace-pre-line border border-[#E3DDD5]">${item.details}</div>
+        </div>` : '';
+
+      document.getElementById('modal-body').innerHTML = `
+        <div class="relative">
+          <div id="track-modal" class="carousel-track flex overflow-x-auto no-scrollbar">${slidesHtml}</div>
+          ${navArrowsHtml}
+        </div>
+        <div class="p-4 sm:p-5">
+          <h2 class="text-base sm:text-lg font-black text-[#26211E] leading-snug mb-2">${item.title}</h2>
+          <div class="inline-flex items-center gap-2 bg-[#F5F3F0] border border-[#E3DDD5] px-2.5 py-1 rounded-lg text-[11px] font-bold text-[#5E4B3C] mb-3">
+            <span>🔥 今日 <strong id="modal-stat-today" class="text-[#26211E] font-mono">${st.today.toLocaleString()}</strong> 人關注</span>
+            <span class="text-[#A39182]">·</span>
+            <span>累積 <strong id="modal-stat-total" class="text-[#26211E] font-mono">${st.total.toLocaleString()}</strong> 次瀏覽</span>
+          </div>
+          <div class="text-xs sm:text-sm text-[#26211E]/90 leading-relaxed whitespace-pre-line">${item.highlights}</div>
+          ${detailsSection}
+        </div>
+      `;
+
+      const mapBtnHtml = item.mapUrl ? `<a href="${item.mapUrl}" target="_blank" class="px-3 py-2.5 rounded-xl border border-[#E3DDD5] bg-white hover:bg-[#E3DDD5]/50 text-xs font-bold text-[#5E4B3C] flex items-center gap-1 transition">📍 地圖</a>` : '';
+      document.getElementById('modal-footer').innerHTML = `
+        <button id="modal-fav-btn" onclick="toggleFavorite('${item.id}', true)" class="w-10 h-10 rounded-xl border ${isFav ? 'border-[#5E4B3C] bg-[#E3DDD5] text-[#5E4B3C]' : 'border-[#E3DDD5] bg-white text-[#A39182]'} flex items-center justify-center text-base transition shrink-0">
+          ${isFav ? '🤎' : '🤍'}
+        </button>
+        <div class="flex items-center gap-2 flex-1 justify-end">
+          ${mapBtnHtml}
+          <a href="${item.buyUrl}" onclick="trackItemHit('${item.id}')" target="_blank" class="flex-1 text-center bg-[#5E4B3C] hover:bg-[#26211E] text-[#F5F3F0] text-xs sm:text-sm font-black px-5 py-2.5 rounded-xl shadow-xs transition">
+            ${item._status === 'ended' ? '查看原連結' : '立即搶購 / 訂房 ➔'}
+          </a>
+        </div>
+      `;
+
+      document.getElementById('item-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeItemModal() {
+      document.getElementById('item-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+      activeModalItemId = null;
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'item-modal') closeItemModal();
     }
 
     function switchStatusTab(tab) {
@@ -458,19 +545,24 @@
         : "px-3.5 py-1 rounded-full text-xs font-bold text-[#5E4B3C]/70 hover:text-[#26211E] transition";
       processAndRender();
     }
+
     function selectCategory(cat) { currentCategory = cat; renderCategories(); renderCards(); }
     function scrollCarousel(id, dir) { const t = document.getElementById(`track-${id}`); if (t) t.scrollBy({ left: dir * t.clientWidth, behavior: 'smooth' }); }
-    function toggleDetails(id) {
-      const box = document.getElementById(`detail-box-${id}`), arrow = document.getElementById(`arrow-${id}`);
-      const isOpening = box.classList.contains('hidden');
-      box.classList.toggle('hidden');
-      arrow.textContent = isOpening ? '收合內容 ▴' : '展開全文 ▾';
-      if (isOpening) trackItemHit(id);
-    }
-    function toggleFavorite(id) {
+
+    function toggleFavorite(id, fromModal = false) {
       favorites = favorites.includes(id) ? favorites.filter(f => f !== id) : [...favorites, id];
-      localStorage.setItem('rolirosy_favs', JSON.stringify(favorites)); renderCards();
+      localStorage.setItem('rolirosy_favs', JSON.stringify(favorites));
+      renderCards();
+      if (fromModal) {
+        const isFav = favorites.includes(id);
+        const btn = document.getElementById('modal-fav-btn');
+        if (btn) {
+          btn.className = `w-10 h-10 rounded-xl border ${isFav ? 'border-[#5E4B3C] bg-[#E3DDD5] text-[#5E4B3C]' : 'border-[#E3DDD5] bg-white text-[#A39182]'} flex items-center justify-center text-base transition shrink-0`;
+          btn.textContent = isFav ? '🤎' : '🤍';
+        }
+      }
     }
+
     function startMidnightCountdown() {
       const el = document.getElementById('countdown-timer');
       const update = () => {
@@ -480,6 +572,7 @@
       };
       update(); setInterval(update, 1000);
     }
+
     function getTodayString() {
       const n = new Date();
       return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;
