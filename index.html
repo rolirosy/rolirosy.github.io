@@ -37,7 +37,7 @@
   <meta name="apple-mobile-web-app-title" content="RoliRosy 🥑" />
   <meta name="theme-color" content="#F5F3F0" />
 
-  <!-- Google 結構化資料 (JSON-LD)：讓搜尋引擎建立品牌關聯 -->
+  <!-- Google 結構化資料 (JSON-LD) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -321,18 +321,24 @@
         Papa.parse(SHEET_CSV_URL, {
           download: true, header: true, skipEmptyLines: true,
           complete: function(results) {
-            const parsed = results.data.filter(row => row['標題'] && row['標題'].trim() !== '').map((row, idx) => ({
-              id: (row['編號'] || `row-${idx}`).trim(),
-              category: (row['分類'] || '精選好物').trim(),
-              title: (row['標題'] || '未命名團購').trim(),
-              startDate: formatDateStr(row['開團日']),
-              endDate: formatDateStr(row['結團日']),
-              images: [row['圖片1網址'], row['圖片2網址'], row['圖片3網址']].map(u => (u || '').trim()).filter(Boolean),
-              highlights: row['亮點摘要'] || '',
-              details: row['詳細說明規則'] || row['詳細房價與規則'] || '',
-              buyUrl: (row['購買連結'] || '#').trim(),
-              mapUrl: (row['Google地圖連結'] || '').trim()
-            }));
+            const parsed = results.data.filter(row => row['標題'] && row['標題'].trim() !== '').map((row, idx) => {
+              const rawId = (row['編號'] || `row-${idx}`).trim();
+              const rawTitle = (row['標題'] || '未命名團購').trim();
+              const isPinned = rawId.includes('置頂') || rawTitle.includes('置頂') || rawTitle.includes('光鳴燈');
+              return {
+                id: rawId,
+                isPinned: isPinned,
+                category: (row['分類'] || '精選好物').trim(),
+                title: rawTitle,
+                startDate: formatDateStr(row['開團日']),
+                endDate: formatDateStr(row['結團日']),
+                images: [row['圖片1網址'], row['圖片2網址'], row['圖片3網址']].map(u => (u || '').trim()).filter(Boolean),
+                highlights: row['亮點摘要'] || '',
+                details: row['詳細說明規則'] || row['詳細房價與規則'] || '',
+                buyUrl: (row['購買連結'] || '#').trim(),
+                mapUrl: (row['Google地圖連結'] || '').trim()
+              };
+            });
             allItems = parsed.length > 0 ? parsed : SAMPLE_DATA;
             processAndRender();
           },
@@ -377,7 +383,9 @@
         } else {
           item._status = 'active';
           activeCount++;
-          if (diffEndDays === 0) {
+          if (item.isPinned) {
+            item._badge = { text: `📌 置頂・剩 ${diffEndDays} 天`, color: 'bg-[#26211E] text-[#F5F3F0]' };
+          } else if (diffEndDays === 0) {
             item._badge = { text: '🔥 今天結團', color: 'bg-[#26211E] text-[#F5F3F0] animate-pulse' };
           } else if (diffEndDays <= 3) {
             item._badge = { text: `⏱ 剩 ${diffEndDays} 天`, color: 'bg-[#5E4B3C] text-[#F5F3F0]' };
@@ -444,7 +452,11 @@
       else if (currentCategory !== '全部') filtered = filtered.filter(i => i.category === currentCategory);
 
       if (currentStatusTab === 'active') {
-        filtered.sort((a, b) => a._endMs - b._endMs);
+        filtered.sort((a, b) => {
+          if (a.isPinned && !b.isPinned) return -1;
+          if (!a.isPinned && b.isPinned) return 1;
+          return a._endMs - b._endMs;
+        });
       } else {
         filtered.sort((a, b) => b._endMs - a._endMs);
       }
@@ -461,7 +473,7 @@
         const multiImgBadge = item.images.length > 1 ? `<span class="absolute bottom-2 right-2 bg-[#26211E]/65 text-[#F5F3F0] text-[10px] font-bold px-1.5 py-0.5 rounded-md backdrop-blur-xs">📷 ${item.images.length}</span>` : '';
 
         return `
-          <article class="bg-white rounded-2xl overflow-hidden border border-[#E3DDD5] shadow-xs hover:shadow-md transition flex flex-col">
+          <article class="bg-white rounded-2xl overflow-hidden border ${item.isPinned ? 'border-[#5E4B3C] ring-1 ring-[#5E4B3C]/20' : 'border-[#E3DDD5]'} shadow-xs hover:shadow-md transition flex flex-col">
             <div onclick="openItemModal('${item.id}')" class="relative aspect-square bg-[#E3DDD5]/40 cursor-pointer overflow-hidden group">
               <img src="${mainImg}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy">
               <span class="absolute top-2 left-2 ${item._badge.color} text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs">${item._badge.text}</span>
