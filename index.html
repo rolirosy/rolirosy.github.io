@@ -87,23 +87,14 @@
 </head>
 <body class="pb-16">
 
-  <!-- 頂部置頂重要漲價預告橫幅 + 主模式切換 -->
+  <!-- 頂部導覽：主模式切換（團購 / 部落格，放大字體版） -->
   <header class="sticky top-0 z-40 bg-[#F5F3F0]/95 backdrop-blur-md border-b border-[#E3DDD5] shadow-xs">
-    <!-- 最頂端置頂公告列 -->
-    <div onclick="openHighlightItem()" class="bg-[#26211E] hover:bg-[#5E4B3C] text-[#F5F3F0] px-3 py-2 text-center cursor-pointer transition">
-      <div class="max-w-xl mx-auto flex items-center justify-center gap-1.5 text-[11px] sm:text-xs font-bold tracking-wide">
-        <span class="bg-[#E3DDD5] text-[#26211E] text-[10px] font-black px-1.5 py-0.5 rounded shrink-0">⚠️ 漲價預告</span>
-        <span class="truncate">【光鳴燈】2027/01/01 即將調漲售價！把握 12/31 前最後 $2,880 優惠價 ➔</span>
-      </div>
-    </div>
-
-    <!-- 導覽切換列 -->
     <div class="max-w-xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
       <div class="flex bg-[#E3DDD5]/75 p-1 rounded-full border border-[#A39182]/30">
-        <button id="main-tab-shop" onclick="switchMainMode('shop')" class="px-3.5 py-1 rounded-full text-xs font-bold bg-[#5E4B3C] text-[#F5F3F0] shadow-xs transition">
+        <button id="main-tab-shop" onclick="switchMainMode('shop')" class="px-4 py-1.5 rounded-full text-sm sm:text-base font-black bg-[#5E4B3C] text-[#F5F3F0] shadow-xs transition">
           🛍️ 團購好物
         </button>
-        <button id="main-tab-blog" onclick="switchMainMode('blog')" class="px-3.5 py-1 rounded-full text-xs font-bold text-[#5E4B3C]/75 hover:text-[#26211E] transition">
+        <button id="main-tab-blog" onclick="switchMainMode('blog')" class="px-4 py-1.5 rounded-full text-sm sm:text-base font-black text-[#5E4B3C]/75 hover:text-[#26211E] transition">
           ✍️ 開箱遊記
         </button>
       </div>
@@ -182,6 +173,25 @@
         </div>
       </div>
 
+      <!-- ⚠️ 【光鳴燈】漲價預告（置於置頂預告團購正上方，放大字體版） -->
+      <section onclick="openHighlightItem()" class="bg-[#26211E] hover:bg-[#5E4B3C] text-[#F5F3F0] rounded-3xl p-4 sm:p-5 border-2 border-[#A39182]/60 shadow-md cursor-pointer transition space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="bg-[#E3DDD5] text-[#26211E] text-xs font-black px-3 py-1 rounded-full">⚠️ 重要漲價預告</span>
+          <span class="text-xs font-bold text-[#E3DDD5]">剩最後優惠期</span>
+        </div>
+        <h2 class="text-base sm:text-lg font-black leading-snug tracking-wide">
+          【光鳴燈】2027/01/01 即將調漲售價！
+        </h2>
+        <p class="text-xs sm:text-sm text-[#E3DDD5] font-medium leading-relaxed">
+          把握 12/31 前最後 <strong class="text-white text-sm sm:text-base font-black">$2,880</strong> 優惠價入手！
+        </p>
+        <div class="pt-1">
+          <span class="inline-flex items-center gap-1 bg-[#F5F3F0] text-[#26211E] text-xs sm:text-sm font-black px-4 py-2 rounded-xl shadow-xs">
+            查看優惠詳情 ➔
+          </span>
+        </div>
+      </section>
+
       <!-- 置頂搶卡位專區 -->
       <section id="upcoming-section" class="hidden bg-[#E3DDD5]/65 border border-[#A39182]/50 rounded-3xl p-4 shadow-xs space-y-3">
         <div class="flex items-center justify-between">
@@ -197,7 +207,7 @@
       </section>
 
       <!-- 分類篩選列 -->
-      <section class="sticky top-[84px] z-30 bg-[#F5F3F0]/95 backdrop-blur-sm py-2 -mx-3.5 px-3.5">
+      <section class="sticky top-[56px] z-30 bg-[#F5F3F0]/95 backdrop-blur-sm py-2 -mx-3.5 px-3.5">
         <div id="category-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
       </section>
 
@@ -322,7 +332,7 @@
       loadBlogData();
     });
 
-    // 點擊頂部【光鳴燈】漲價預告橫幅，直接開啟光鳴燈詳情視窗
+    // 點擊【光鳴燈】漲價預告卡片，直接開啟光鳴燈詳情視窗
     function openHighlightItem() {
       const target = allItems.find(i => i.title.includes('光鳴燈') || i.id === '07');
       if (target) {
@@ -344,14 +354,14 @@
         shopView.classList.remove('hidden');
         blogView.classList.add('hidden');
         countdown.classList.remove('hidden');
-        tabShop.className = "px-3.5 py-1 rounded-full text-xs font-bold bg-[#5E4B3C] text-[#F5F3F0] shadow-xs transition";
-        tabBlog.className = "px-3.5 py-1 rounded-full text-xs font-bold text-[#5E4B3C]/75 hover:text-[#26211E] transition";
+        tabShop.className = "px-4 py-1.5 rounded-full text-sm sm:text-base font-black bg-[#5E4B3C] text-[#F5F3F0] shadow-xs transition";
+        tabBlog.className = "px-4 py-1.5 rounded-full text-sm sm:text-base font-black text-[#5E4B3C]/75 hover:text-[#26211E] transition";
       } else {
         shopView.classList.add('hidden');
         blogView.classList.remove('hidden');
         countdown.classList.add('hidden');
-        tabBlog.className = "px-3.5 py-1 rounded-full text-xs font-bold bg-[#5E4B3C] text-[#F5F3F0] shadow-xs transition";
-        tabShop.className = "px-3.5 py-1 rounded-full text-xs font-bold text-[#5E4B3C]/75 hover:text-[#26211E] transition";
+        tabBlog.className = "px-4 py-1.5 rounded-full text-sm sm:text-base font-black bg-[#5E4B3C] text-[#F5F3F0] shadow-xs transition";
+        tabShop.className = "px-4 py-1.5 rounded-full text-sm sm:text-base font-black text-[#5E4B3C]/75 hover:text-[#26211E] transition";
         renderBlogCategories();
         renderBlogList();
       }
