@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>酪梨肉絲 RoliRosy 🥑 親子好物團購｜精選飯店・育兒好物・生活選物</title>
+  <title>酪梨肉絲 RoliRosy 🥑 親子好物團購｜開箱遊記・精選飯店・育兒好物</title>
 
   <!-- Google 搜尋引擎 SEO 核心標籤 -->
-  <meta name="description" content="酪梨肉絲 RoliRosy 親子好物團購總覽！精選高CP值親子飯店住宿優惠、育兒好物、生活選物、學習教具與護眼檯燈限時團購中，所有團購皆由廠商／飯店直接收款與出貨。" />
-  <meta name="keywords" content="酪梨肉絲, RoliRosy, 親子好物團購, 親子飯店團購, 育兒好物推薦, 團購優惠, 護眼檯燈團購, 兒童相機團購, 生活選物" />
+  <meta name="description" content="酪梨肉絲 RoliRosy 親子好物團購與開箱遊記總覽！精選高CP值親子飯店住宿優惠、旅遊心得、育兒好物實測與限時團購，所有團購皆由廠商／飯店直接收款與出貨。" />
+  <meta name="keywords" content="酪梨肉絲, RoliRosy, 親子好物團購, 親子旅遊, 親子飯店開箱, 育兒好物推薦, 團購優惠, 生活選物" />
   <meta name="author" content="酪梨肉絲 RoliRosy" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://rolirosy.github.io/" />
@@ -22,8 +22,8 @@
 
   <!-- LINE / Facebook / 社群連結預覽 (Open Graph) 設定 -->
   <meta property="og:site_name" content="酪梨肉絲 RoliRosy 🥑 親子好物團購" />
-  <meta property="og:title" content="酪梨肉絲 RoliRosy 🥑 親子好物團購｜精選飯店・育兒好物" />
-  <meta property="og:description" content="想掌握第一手親子好物＆隱藏團購優惠？歡迎加入 VIP 社群與曬單社團！精選飯店、育兒好物限時團購中 ✨" />
+  <meta property="og:title" content="酪梨肉絲 RoliRosy 🥑 親子好物團購｜開箱遊記・精選飯店" />
+  <meta property="og:description" content="想掌握第一手親子好物＆隱藏團購優惠？歡迎加入 VIP 社群與曬單社團！精選飯店、育兒好物限時團購與圖文開箱中 ✨" />
   <meta property="og:image" content="https://rolirosy.github.io/avatar.jpg" />
   <meta property="og:image:width" content="600" />
   <meta property="og:image:height" content="600" />
@@ -42,7 +42,7 @@
   {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "name": "酪梨肉絲 RoliRosy 親子好物團購",
+    "name": "酪梨肉絲 RoliRosy 親子好物團購與部落格",
     "alternateName": ["酪梨肉絲", "RoliRosy", "RoliRosy 團購"],
     "url": "https://rolirosy.github.io/",
     "description": "分享好玩的國內外親子旅遊、精選飯店住宿優惠、美食與嚴選育兒生活好物團購。",
@@ -87,20 +87,29 @@
 </head>
 <body class="pb-16">
 
-  <!-- 頂部導覽與結團倒數 -->
+  <!-- 頂部置頂重要漲價預告橫幅 + 主模式切換 -->
   <header class="sticky top-0 z-40 bg-[#F5F3F0]/95 backdrop-blur-md border-b border-[#E3DDD5] shadow-xs">
-    <div class="max-w-xl mx-auto px-3.5 py-2.5 flex items-center justify-between">
-      <div class="flex bg-[#E3DDD5]/70 p-1 rounded-full border border-[#A39182]/30">
-        <button id="tab-active" onclick="switchStatusTab('active')" class="px-3.5 py-1 rounded-full text-xs font-bold bg-[#5E4B3C] text-[#F5F3F0] shadow-xs transition">
-          🔥 開團中 (<span id="count-active">0</span>)
+    <!-- 最頂端置頂公告列 -->
+    <div onclick="openHighlightItem()" class="bg-[#26211E] hover:bg-[#5E4B3C] text-[#F5F3F0] px-3 py-2 text-center cursor-pointer transition">
+      <div class="max-w-xl mx-auto flex items-center justify-center gap-1.5 text-[11px] sm:text-xs font-bold tracking-wide">
+        <span class="bg-[#E3DDD5] text-[#26211E] text-[10px] font-black px-1.5 py-0.5 rounded shrink-0">⚠️ 漲價預告</span>
+        <span class="truncate">【光鳴燈】2027/01/01 即將調漲售價！把握 12/31 前最後 $2,880 優惠價 ➔</span>
+      </div>
+    </div>
+
+    <!-- 導覽切換列 -->
+    <div class="max-w-xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex bg-[#E3DDD5]/75 p-1 rounded-full border border-[#A39182]/30">
+        <button id="main-tab-shop" onclick="switchMainMode('shop')" class="px-3.5 py-1 rounded-full text-xs font-bold bg-[#5E4B3C] text-[#F5F3F0] shadow-xs transition">
+          🛍️ 團購好物
         </button>
-        <button id="tab-ended" onclick="switchStatusTab('ended')" class="px-3.5 py-1 rounded-full text-xs font-bold text-[#5E4B3C]/70 hover:text-[#26211E] transition">
-          已結束 (<span id="count-ended">0</span>)
+        <button id="main-tab-blog" onclick="switchMainMode('blog')" class="px-3.5 py-1 rounded-full text-xs font-bold text-[#5E4B3C]/75 hover:text-[#26211E] transition">
+          ✍️ 開箱遊記
         </button>
       </div>
-      <div id="countdown-box" class="flex items-center gap-1.5 bg-[#E3DDD5] border border-[#A39182]/40 px-2.5 py-1 rounded-full">
-        <span class="text-xs font-bold text-[#5E4B3C]">⏳ 今日結團</span>
-        <span id="countdown-timer" class="text-xs font-black text-[#26211E] font-mono tracking-wider">00:00:00</span>
+      <div id="countdown-box" class="flex items-center gap-1.5 bg-[#E3DDD5] border border-[#A39182]/40 px-2.5 py-1 rounded-full shrink-0">
+        <span class="text-[11px] font-bold text-[#5E4B3C]">⏳ 今日結團</span>
+        <span id="countdown-timer" class="text-[11px] font-black text-[#26211E] font-mono tracking-wider">00:00:00</span>
       </div>
     </div>
   </header>
@@ -113,7 +122,7 @@
         <img src="./avatar.jpg" onerror="this.onerror=null; this.src='https://api.dicebear.com/7.x/adventurer/svg?seed=RoliRosyAvocado&backgroundColor=e3ddd5';" alt="酪梨肉絲 RoliRosy 頭像" class="w-16 h-16 rounded-full border-2 border-[#F5F3F0] shadow-sm bg-[#F5F3F0] object-cover shrink-0">
         <div>
           <h1 class="text-base sm:text-lg font-black text-[#26211E] leading-snug">酪梨肉絲 RoliRosy 🥑</h1>
-          <p class="text-xs text-[#5E4B3C] font-bold mt-0.5">親子好物團購｜精選飯店・育兒好物</p>
+          <p class="text-xs text-[#5E4B3C] font-bold mt-0.5">親子好物團購｜開箱遊記・精選飯店</p>
         </div>
       </div>
       <p class="text-xs text-[#26211E]/80 leading-relaxed mb-3.5">
@@ -159,34 +168,65 @@
       </div>
     </section>
 
-    <!-- 置頂搶卡位專區 -->
-    <section id="upcoming-section" class="hidden bg-[#E3DDD5]/65 border border-[#A39182]/50 rounded-3xl p-4 shadow-xs space-y-3">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-1.5">
-          <span class="bg-[#5E4B3C] text-[#F5F3F0] text-[11px] font-black px-2.5 py-0.5 rounded-full">📣 置頂搶卡位</span>
-          <span class="text-xs font-black text-[#26211E]">即將開團預告 (<span id="count-upcoming">0</span>)</span>
+    <!-- ========== 區塊 A：團購好物模式 ========== -->
+    <div id="shop-view" class="space-y-4">
+      <!-- 狀態切換（開團中 / 已結束） -->
+      <div class="flex items-center justify-center">
+        <div class="inline-flex bg-[#E3DDD5]/65 p-1 rounded-full border border-[#A39182]/30">
+          <button id="tab-active" onclick="switchStatusTab('active')" class="px-4 py-1.5 rounded-full text-xs font-bold bg-[#5E4B3C] text-[#F5F3F0] shadow-xs transition">
+            🔥 開團中 (<span id="count-active">0</span>)
+          </button>
+          <button id="tab-ended" onclick="switchStatusTab('ended')" class="px-4 py-1.5 rounded-full text-xs font-bold text-[#5E4B3C]/70 hover:text-[#26211E] transition">
+            已結束 (<span id="count-ended">0</span>)
+          </button>
         </div>
-        <a href="https://reurl.cc/yO47Ql" target="_blank" class="text-[11px] font-bold text-white bg-[#06C755] hover:opacity-90 px-2.5 py-1 rounded-full transition">
-          💬 進群收通知 ➔
-        </a>
       </div>
-      <div id="upcoming-list" class="space-y-2.5"></div>
-    </section>
 
-    <!-- 分類篩選列 -->
-    <section class="sticky top-[52px] z-30 bg-[#F5F3F0]/95 backdrop-blur-sm py-2 -mx-3.5 px-3.5">
-      <div id="category-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
-    </section>
+      <!-- 置頂搶卡位專區 -->
+      <section id="upcoming-section" class="hidden bg-[#E3DDD5]/65 border border-[#A39182]/50 rounded-3xl p-4 shadow-xs space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-1.5">
+            <span class="bg-[#5E4B3C] text-[#F5F3F0] text-[11px] font-black px-2.5 py-0.5 rounded-full">📣 置頂搶卡位</span>
+            <span class="text-xs font-black text-[#26211E]">即將開團預告 (<span id="count-upcoming">0</span>)</span>
+          </div>
+          <a href="https://reurl.cc/yO47Ql" target="_blank" class="text-[11px] font-bold text-white bg-[#06C755] hover:opacity-90 px-2.5 py-1 rounded-full transition">
+            💬 進群收通知 ➔
+          </a>
+        </div>
+        <div id="upcoming-list" class="space-y-2.5"></div>
+      </section>
 
-    <!-- 團購商品格子列表（一行兩個團購 grid-cols-2） -->
-    <section id="cards-container" class="grid grid-cols-2 gap-3 sm:gap-4">
-      <div class="col-span-2 text-center py-12 text-[#A39182] text-sm">載入團購優惠中...</div>
-    </section>
+      <!-- 分類篩選列 -->
+      <section class="sticky top-[84px] z-30 bg-[#F5F3F0]/95 backdrop-blur-sm py-2 -mx-3.5 px-3.5">
+        <div id="category-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+      </section>
+
+      <!-- 團購商品格子列表（一行兩個團購） -->
+      <section id="cards-container" class="grid grid-cols-2 gap-3 sm:gap-4">
+        <div class="col-span-2 text-center py-12 text-[#A39182] text-sm">載入團購優惠中...</div>
+      </section>
+    </div>
+
+    <!-- ========== 區塊 B：開箱遊記部落格模式 ========== -->
+    <div id="blog-view" class="hidden space-y-4">
+      <!-- 搜尋框與分類列 -->
+      <div class="bg-white rounded-2xl p-3 border border-[#E3DDD5] shadow-xs space-y-2.5">
+        <div class="relative">
+          <input id="blog-search-input" type="text" oninput="renderBlogList()" placeholder="🔍 搜尋旅遊、飯店、好物開箱文章..." class="w-full bg-[#F5F3F0] border border-[#E3DDD5] rounded-xl py-2 pl-3 pr-3 text-xs text-[#26211E] focus:outline-none focus:border-[#5E4B3C]" />
+        </div>
+        <div id="blog-category-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+      </div>
+
+      <!-- 部落格文章列表 -->
+      <section id="blog-list-container" class="space-y-4">
+        <div class="text-center py-12 text-[#A39182] text-sm">載入文章中...</div>
+      </section>
+    </div>
 
   </main>
 
-  <!-- 單品詳細內容彈出視窗 -->
-  <div id="item-modal" class="fixed inset-0 z-50 hidden bg-[#26211E]/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeModalOnBackdrop(event)">
+  <!-- 單品團購詳情彈窗 -->
+  <div id="item-modal" class="fixed inset-0 z-50 hidden bg-[#26211E]/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeModalOnBackdrop(event, 'item-modal')">
     <div class="bg-white w-full max-w-lg max-h-[88vh] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col shadow-2xl border border-[#E3DDD5]">
       <div class="px-4 py-3 bg-[#F5F3F0] border-b border-[#E3DDD5] flex items-center justify-between shrink-0">
         <div class="flex items-center gap-2">
@@ -200,8 +240,29 @@
     </div>
   </div>
 
+  <!-- 部落格文章閱讀器彈窗（支援圖文穿插長文與分享網址） -->
+  <div id="blog-modal" class="fixed inset-0 z-50 hidden bg-[#26211E]/65 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeModalOnBackdrop(event, 'blog-modal')">
+    <div class="bg-white w-full max-w-xl max-h-[92vh] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col shadow-2xl border border-[#E3DDD5]">
+      <div class="px-4 py-3 bg-[#F5F3F0] border-b border-[#E3DDD5] flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <span id="blog-modal-category" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#5E4B3C] text-[#F5F3F0]"></span>
+          <span id="blog-modal-date" class="text-xs font-bold text-[#A39182]"></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="copyBlogShareLink()" class="px-2.5 py-1 rounded-full bg-[#E3DDD5] hover:bg-[#A39182] text-[#26211E] hover:text-white text-[11px] font-bold transition">
+            🔗 複製連結
+          </button>
+          <button onclick="closeBlogModal()" class="w-8 h-8 rounded-full bg-[#E3DDD5] hover:bg-[#A39182] text-[#26211E] hover:text-white flex items-center justify-center font-bold text-sm transition">✕</button>
+        </div>
+      </div>
+      <article id="blog-modal-body" class="overflow-y-auto flex-1 p-5 sm:p-6 space-y-4"></article>
+      <div id="blog-modal-footer" class="p-3.5 bg-[#F5F3F0] border-t border-[#E3DDD5] flex items-center justify-end gap-2 shrink-0 hidden"></div>
+    </div>
+  </div>
+
   <script>
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQVoUm5VTOjMegOM0Ii7pyNDSH9GFjvsiwGiMHfU6Y5UZ3jRaR53fSbUmL8bbkYqvtK_iob314BwR58/pub?gid=1062990159&single=true&output=csv";
+    const BLOG_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQVoUm5VTOjMegOM0Ii7pyNDSH9GFjvsiwGiMHfU6Y5UZ3jRaR53fSbUmL8bbkYqvtK_iob314BwR58/pub?gid=1595517069&single=true&output=csv";
     const STATS_API_URL = "https://script.google.com/macros/s/AKfycbz90f-fbSXLMNrzm7b8_kIRxVY2vSS8RaeDuRmJ5krKTpv_SJYDNruZpImKkjvvFKwEMQ/exec";
 
     const SAMPLE_DATA = [{
@@ -217,10 +278,25 @@
       mapUrl: ""
     }];
 
-    let allItems = [], currentStatusTab = 'active', currentCategory = '全部';
+    const SAMPLE_BLOG_POSTS = [{
+      id: "post-01",
+      category: "親子旅遊",
+      date: "2026-12-21",
+      title: "【範例文章】如何用 Google 試算表輕鬆寫圖文部落格？",
+      cover: "https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=800&q=80",
+      summary: "只要在試算表填入標題、封面與內文，網站就會自動產生雜誌風的圖文開箱與旅遊文章，文末還能直接導流團購連結！",
+      content: "歡迎來到酪梨肉絲 RoliRosy 的開箱遊記專區！\n\n在這個部落格裡，你只需要像平常填寫試算表一樣輸入文字，系統就會自動排版成漂亮的文章。\n\n如果想在段落中間插入照片，只要單獨換行輸入：\n[圖:圖片網址]\n\n[圖:https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80]\n\n之後我們就會在這裡持續分享國內外親子旅遊、高 CP 值飯店開箱、以及嚴選育兒生活好物實測喔！",
+      buyUrl: "https://rolirosy.github.io/"
+    }];
+
+    let allItems = [], allBlogPosts = [];
+    let currentMainMode = 'shop';
+    let currentStatusTab = 'active', currentCategory = '全部';
+    let currentBlogCategory = '全部';
     let favorites = JSON.parse(localStorage.getItem('rolirosy_favs') || '[]');
     let viewStats = {};
     let activeModalItemId = null;
+    let activeBlogPostId = null;
 
     function normalizeId(rawId) {
       const s = String(rawId || '').trim();
@@ -243,7 +319,43 @@
       startMidnightCountdown();
       trackSiteView();
       loadData();
+      loadBlogData();
     });
+
+    // 點擊頂部【光鳴燈】漲價預告橫幅，直接開啟光鳴燈詳情視窗
+    function openHighlightItem() {
+      const target = allItems.find(i => i.title.includes('光鳴燈') || i.id === '07');
+      if (target) {
+        openItemModal(target.id);
+      } else {
+        window.open('https://pse.is/rolirosy', '_blank');
+      }
+    }
+
+    function switchMainMode(mode) {
+      currentMainMode = mode;
+      const shopView = document.getElementById('shop-view');
+      const blogView = document.getElementById('blog-view');
+      const tabShop = document.getElementById('main-tab-shop');
+      const tabBlog = document.getElementById('main-tab-blog');
+      const countdown = document.getElementById('countdown-box');
+
+      if (mode === 'shop') {
+        shopView.classList.remove('hidden');
+        blogView.classList.add('hidden');
+        countdown.classList.remove('hidden');
+        tabShop.className = "px-3.5 py-1 rounded-full text-xs font-bold bg-[#5E4B3C] text-[#F5F3F0] shadow-xs transition";
+        tabBlog.className = "px-3.5 py-1 rounded-full text-xs font-bold text-[#5E4B3C]/75 hover:text-[#26211E] transition";
+      } else {
+        shopView.classList.add('hidden');
+        blogView.classList.remove('hidden');
+        countdown.classList.add('hidden');
+        tabBlog.className = "px-3.5 py-1 rounded-full text-xs font-bold bg-[#5E4B3C] text-[#F5F3F0] shadow-xs transition";
+        tabShop.className = "px-3.5 py-1 rounded-full text-xs font-bold text-[#5E4B3C]/75 hover:text-[#26211E] transition";
+        renderBlogCategories();
+        renderBlogList();
+      }
+    }
 
     async function trackSiteView() {
       if (!STATS_API_URL) return;
@@ -345,6 +457,44 @@
           error: function() { allItems = SAMPLE_DATA; processAndRender(); }
         });
       } else { allItems = SAMPLE_DATA; processAndRender(); }
+    }
+
+    function loadBlogData() {
+      if (BLOG_CSV_URL && BLOG_CSV_URL.trim() !== "") {
+        Papa.parse(BLOG_CSV_URL, {
+          download: true, header: true, skipEmptyLines: true,
+          complete: function(results) {
+            const parsed = results.data.filter(row => row['文章標題'] && row['文章標題'].trim() !== '').map((row, idx) => ({
+              id: (row['文章編號'] || `post-${idx+1}`).trim(),
+              category: (row['分類'] || '精選文章').trim(),
+              date: formatDateStr(row['發布日期']),
+              title: (row['文章標題'] || '').trim(),
+              cover: (row['封面圖網址'] || '').trim(),
+              summary: (row['文章摘要'] || '').trim(),
+              content: (row['完整圖文內容'] || '').trim(),
+              buyUrl: (row['關聯團購連結'] || '').trim()
+            }));
+            allBlogPosts = parsed.length > 0 ? parsed.reverse() : SAMPLE_BLOG_POSTS;
+            handleInitialPostParam();
+          },
+          error: function() {
+            allBlogPosts = SAMPLE_BLOG_POSTS;
+            handleInitialPostParam();
+          }
+        });
+      } else {
+        allBlogPosts = SAMPLE_BLOG_POSTS;
+        handleInitialPostParam();
+      }
+    }
+
+    function handleInitialPostParam() {
+      const params = new URLSearchParams(window.location.search);
+      const postId = params.get('post');
+      if (postId) {
+        switchMainMode('blog');
+        openBlogModal(postId);
+      }
     }
 
     function formatDateStr(raw) {
@@ -482,7 +632,6 @@
               </button>
               ${multiImgBadge}
             </div>
-
             <div class="p-3 flex-1 flex flex-col justify-between">
               <div onclick="openItemModal('${item.id}')" class="cursor-pointer">
                 <div class="flex items-center justify-between gap-1 mb-1">
@@ -492,7 +641,6 @@
                 <h2 class="text-xs sm:text-sm font-black text-[#26211E] leading-snug line-clamp-2 mb-1.5">${item.title}</h2>
                 <p class="text-[11px] text-[#26211E]/75 leading-relaxed line-clamp-2 whitespace-pre-line">${item.highlights}</p>
               </div>
-
               <div class="mt-3 pt-2.5 border-t border-[#E3DDD5]/60 flex items-center gap-1.5">
                 <button onclick="openItemModal('${item.id}')" class="px-2.5 py-2 rounded-xl bg-[#F5F3F0] hover:bg-[#E3DDD5] text-[#5E4B3C] border border-[#E3DDD5] text-[11px] font-bold transition shrink-0">
                   詳情
@@ -504,6 +652,126 @@
             </div>
           </article>`;
       }).join('');
+    }
+
+    function renderBlogCategories() {
+      const cats = ['全部', ...new Set(allBlogPosts.map(p => p.category))];
+      document.getElementById('blog-category-bar').innerHTML = cats.map(cat => {
+        const isActive = currentBlogCategory === cat;
+        const activeClass = isActive 
+          ? 'bg-[#26211E] text-[#F5F3F0] border-[#26211E]' 
+          : 'bg-[#F5F3F0] text-[#5E4B3C] border-[#E3DDD5] hover:bg-[#E3DDD5]';
+        return `<button onclick="selectBlogCategory('${cat}')" class="shrink-0 px-3 py-1 rounded-full text-[11px] font-bold border transition ${activeClass}">${cat}</button>`;
+      }).join('');
+    }
+
+    function selectBlogCategory(cat) {
+      currentBlogCategory = cat;
+      renderBlogCategories();
+      renderBlogList();
+    }
+
+    function renderBlogList() {
+      const container = document.getElementById('blog-list-container');
+      const keyword = (document.getElementById('blog-search-input').value || '').trim().toLowerCase();
+
+      let filtered = allBlogPosts;
+      if (currentBlogCategory !== '全部') {
+        filtered = filtered.filter(p => p.category === currentBlogCategory);
+      }
+      if (keyword) {
+        filtered = filtered.filter(p =>
+          p.title.toLowerCase().includes(keyword) ||
+          p.summary.toLowerCase().includes(keyword) ||
+          p.content.toLowerCase().includes(keyword)
+        );
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-3xl p-10 text-center border border-[#E3DDD5] text-[#A39182] text-sm">找不到符合條件的文章喔 🙈</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(post => {
+        const coverImg = post.cover || 'https://placehold.co/800x450/E3DDD5/5E4B3C?text=RoliRosy+Blog';
+        return `
+          <article onclick="openBlogModal('${post.id}')" class="bg-white rounded-3xl overflow-hidden border border-[#E3DDD5] shadow-xs hover:shadow-md transition cursor-pointer">
+            <div class="relative aspect-[16/9] bg-[#E3DDD5]/40">
+              <img src="${coverImg}" alt="${post.title}" class="w-full h-full object-cover" loading="lazy">
+              <span class="absolute top-3 left-3 bg-[#5E4B3C] text-[#F5F3F0] text-[11px] font-bold px-2.5 py-0.5 rounded-full shadow-xs">${post.category}</span>
+            </div>
+            <div class="p-4">
+              <div class="text-[11px] font-bold text-[#A39182] mb-1">${post.date}</div>
+              <h2 class="text-base font-black text-[#26211E] leading-snug mb-1.5">${post.title}</h2>
+              <p class="text-xs text-[#26211E]/75 leading-relaxed line-clamp-2">${post.summary}</p>
+              <div class="mt-3 text-xs font-black text-[#5E4B3C] flex items-center gap-1">閱讀完整圖文 ➔</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function openBlogModal(postId) {
+      const post = allBlogPosts.find(p => p.id === postId);
+      if (!post) return;
+
+      activeBlogPostId = postId;
+      trackItemHit(`blog_${postId}`);
+
+      const newUrl = `${window.location.pathname}?post=${encodeURIComponent(postId)}`;
+      window.history.replaceState(null, '', newUrl);
+
+      document.getElementById('blog-modal-category').textContent = post.category;
+      document.getElementById('blog-modal-date').textContent = post.date;
+
+      const lines = post.content.split('\n');
+      const renderedContent = lines.map(line => {
+        const trimmed = line.trim();
+        const imgMatch = trimmed.match(/^\[圖:(.+?)\]$/);
+        if (imgMatch) {
+          return `<figure class="my-3"><img src="${imgMatch[1].trim()}" class="w-full rounded-2xl border border-[#E3DDD5] shadow-xs object-cover" loading="lazy"></figure>`;
+        }
+        if (trimmed === '') return `<div class="h-2"></div>`;
+        return `<p class="text-sm text-[#26211E]/90 leading-relaxed">${trimmed}</p>`;
+      }).join('');
+
+      const coverHtml = post.cover ? `<img src="${post.cover}" alt="${post.title}" class="w-full aspect-[16/9] object-cover rounded-2xl border border-[#E3DDD5] mb-3">` : '';
+
+      document.getElementById('blog-modal-body').innerHTML = `
+        ${coverHtml}
+        <h1 class="text-lg sm:text-xl font-black text-[#26211E] leading-snug mb-3">${post.title}</h1>
+        <div class="space-y-1.5">${renderedContent}</div>
+      `;
+
+      const footer = document.getElementById('blog-modal-footer');
+      if (post.buyUrl && post.buyUrl.startsWith('http')) {
+        footer.classList.remove('hidden');
+        footer.innerHTML = `
+          <a href="${post.buyUrl}" onclick="trackItemHit('blog_cta_${post.id}')" target="_blank" class="w-full text-center bg-[#5E4B3C] hover:bg-[#26211E] text-[#F5F3F0] text-sm font-black px-5 py-3 rounded-xl shadow-xs transition">
+            🛒 查看相關團購 / 優惠連結 ➔
+          </a>
+        `;
+      } else {
+        footer.classList.add('hidden');
+      }
+
+      document.getElementById('blog-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeBlogModal() {
+      document.getElementById('blog-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+      activeBlogPostId = null;
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+
+    function copyBlogShareLink() {
+      if (!activeBlogPostId) return;
+      const shareUrl = `${window.location.origin}${window.location.pathname}?post=${encodeURIComponent(activeBlogPostId)}`;
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        alert("已複製文章專屬連結！\n" + shareUrl);
+      });
     }
 
     function openItemModal(id) {
@@ -571,18 +839,21 @@
       activeModalItemId = null;
     }
 
-    function closeModalOnBackdrop(e) {
-      if (e.target.id === 'item-modal') closeItemModal();
+    function closeModalOnBackdrop(e, modalId) {
+      if (e.target.id === modalId) {
+        if (modalId === 'item-modal') closeItemModal();
+        if (modalId === 'blog-modal') closeBlogModal();
+      }
     }
 
     function switchStatusTab(tab) {
       currentStatusTab = tab; currentCategory = '全部';
       document.getElementById('tab-active').className = tab === 'active'
-        ? "px-3.5 py-1 rounded-full text-xs font-bold bg-[#5E4B3C] text-[#F5F3F0] shadow-xs transition"
-        : "px-3.5 py-1 rounded-full text-xs font-bold text-[#5E4B3C]/70 hover:text-[#26211E] transition";
+        ? "px-4 py-1.5 rounded-full text-xs font-bold bg-[#5E4B3C] text-[#F5F3F0] shadow-xs transition"
+        : "px-4 py-1.5 rounded-full text-xs font-bold text-[#5E4B3C]/70 hover:text-[#26211E] transition";
       document.getElementById('tab-ended').className = tab === 'ended'
-        ? "px-3.5 py-1 rounded-full text-xs font-bold bg-[#26211E] text-[#F5F3F0] shadow-xs transition"
-        : "px-3.5 py-1 rounded-full text-xs font-bold text-[#5E4B3C]/70 hover:text-[#26211E] transition";
+        ? "px-4 py-1.5 rounded-full text-xs font-bold bg-[#26211E] text-[#F5F3F0] shadow-xs transition"
+        : "px-4 py-1.5 rounded-full text-xs font-bold text-[#5E4B3C]/70 hover:text-[#26211E] transition";
       processAndRender();
     }
 
