@@ -1,0 +1,33 @@
+:root {
+  --bg-base: #F5F3F0;
+  --surface-card: #E3DDD5;
+  --primary-brand: #A39182;
+  --accent-cta: #5E4B3C;
+  --text-deep: #26211E;
+}
+
+body {
+  font-family: 'Noto Sans TC', sans-serif;
+  background-color: var(--bg-base);
+  color: var(--text-deep);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.carousel-track {
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+}
+
+.carousel-slide {
+  scroll-snap-align: start;
+  flex: 0 0 100%;
+}
