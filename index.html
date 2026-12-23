@@ -1,11 +1,3 @@
-已為你把新試算表的兩個 CSV 網址填入 `index.html` 中，並完整保留你剛才的所有客製化設計（**置頂【光鳴燈】漲價預告放大卡片**、**放大「團購好物 / 開箱遊記」切換字體**、**部落格圖文穿插 `[圖:網址]` 功能**）。
-
-* **`SHEET_CSV_URL`（團購資料）**：`...gid=101&single=true&output=csv`
-* **`BLOG_CSV_URL`（部落格文章）**：`...gid=102&single=true&output=csv`
-
-直接點擊下方程式碼右上角一鍵複製，覆蓋到 GitHub 的 `index.html` 就完成獨立試算表切換囉！
-
-```html
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -281,7 +273,7 @@
   <script>
     const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vREQtvCIHpiDUkZeo1l0HLfOI_8vx06RxWcQAP80vlDkjl05zEiEmsG9eAOf14Im1QMnNAKeaseSWWn/pub?gid=101&single=true&output=csv";
     const BLOG_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vREQtvCIHpiDUkZeo1l0HLfOI_8vx06RxWcQAP80vlDkjl05zEiEmsG9eAOf14Im1QMnNAKeaseSWWn/pub?gid=102&single=true&output=csv";
-    const STATS_API_URL = "https://script.google.com/macros/s/AKfycbz90f-fbSXLMNrzm7b8_kIRxVY2vSS8RaeDuRmJ5krKTpv_SJYDNruZpImKkjvvFKwEMQ/exec";
+    const STATS_API_URL = "https://script.google.com/macros/s/AKfycbyiKRd9ttyvPwBXVeAwStWiqat833R7aUlUvYv9WgjKjmlSqVINDhjDteR0NCRo-gkBtQ/exec";
 
     const SAMPLE_DATA = [{
       id: "sample-1",
@@ -909,5 +901,3 @@
   </script>
 </body>
 </html>
-
-```
