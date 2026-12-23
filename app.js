@@ -28,6 +28,38 @@ function getInstagramVideos(text) {
   return [...map.entries()].map(([id, url]) => ({ id, url }));
 }
 
+// 自動產生詳情彈窗內的 Instagram 影片預覽區塊
+function renderInstagramEmbeds(text) {
+  const videos = getInstagramVideos(text);
+  if (!videos.length) return '';
+
+  return `
+    <div class="mt-4 pt-3.5 border-t border-dashed border-[#E3DDD5] space-y-3">
+      <div class="text-xs font-black text-[#5E4B3C]">🎬 介紹影片預覽</div>
+      <div class="space-y-3">
+        ${videos.map((v, idx) => `
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-bold text-[#5E4B3C]">影片 ${videos.length > 1 ? idx + 1 : ''}</span>
+              <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold underline text-[#5E4B3C] hover:text-[#26211E]">在 Instagram 開啟 ➔</a>
+            </div>
+            <div class="w-full rounded-2xl overflow-hidden border border-[#E3DDD5] bg-[#F5F3F0] shadow-xs">
+              <iframe
+                src="https://www.instagram.com/p/${v.id}/embed/"
+                class="w-full min-h-[480px] border-0"
+                loading="lazy"
+                allowfullscreen
+                scrolling="no"
+                title="Instagram 影片預覽">
+              </iframe>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
 function normalizeId(rawId) {
   const s = String(rawId || '').trim();
   return /^\d+$/.test(s) ? String(parseInt(s, 10)) : s;
@@ -469,6 +501,7 @@ function openItemModal(id) {
   const isFav = favorites.includes(id);
   const imgs = item.images.length ? item.images : ['https://placehold.co/800x500/E3DDD5/5E4B3C?text=RoliRosy'];
   const hasVideo = getInstagramVideos(`${item.highlights}\n${item.details}`).length > 0;
+  const igEmbedsHtml = renderInstagramEmbeds(`${item.highlights}\n${item.details}`);
 
   const badgeEl = document.getElementById('modal-badge');
   badgeEl.className = `${item._badge.color} text-[11px] font-bold px-2.5 py-0.5 rounded-full`;
@@ -492,6 +525,7 @@ function openItemModal(id) {
       </div>
       <div class="text-xs sm:text-sm text-[#26211E]/90 leading-relaxed whitespace-pre-line">${linkifyText(item.highlights)}</div>
       ${item.details ? `<div class="mt-4 pt-3.5 border-t border-dashed border-[#E3DDD5]"><div class="text-xs font-black text-[#5E4B3C] mb-2">📋 詳細規格 / 優惠＆注意事項</div><div class="bg-[#F5F3F0] rounded-2xl p-3.5 text-xs text-[#26211E]/90 leading-relaxed whitespace-pre-line border border-[#E3DDD5]">${linkifyText(item.details)}</div></div>` : ''}
+      ${igEmbedsHtml}
     </div>`;
 
   document.getElementById('modal-footer').innerHTML = `
