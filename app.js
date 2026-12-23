@@ -45,6 +45,13 @@ function renderInstagramEmbeds(text) {
   `;
 }
 
+// 取得文字中第一個 Instagram 影片連結（給預告區快速按鈕用）
+function getFirstVideoUrl(text) {
+  if (!text) return '';
+  const match = text.match(/https?:\/\/(?:www\.)?instagram\.com\/(?:reel|reels|p)\/[A-Za-z0-9_-]+\/?/);
+  return match ? match[0] : '';
+}
+
 function normalizeId(rawId) {
   const s = String(rawId || '').trim();
   return /^\d+$/.test(s) ? String(parseInt(s, 10)) : s;
@@ -259,19 +266,29 @@ function processAndRender() {
     upcoming.sort((a, b) => a._startMs - b._startMs);
     upSection.classList.remove('hidden');
     document.getElementById('count-upcoming').textContent = upcoming.length;
-    document.getElementById('upcoming-list').innerHTML = upcoming.map(item => `
-      <div class="bg-[#F5F3F0] rounded-2xl p-3 border border-[#A39182]/30 shadow-2xs flex items-center gap-3">
-        <img src="${item.images[0] || 'https://placehold.co/200x200/E3DDD5/5E4B3C?text=RoliRosy'}" alt="${item.title}" class="w-14 h-14 rounded-xl object-cover shrink-0 bg-[#E3DDD5]">
-        <div class="flex-1 min-w-0">
-          <div class="flex items-center gap-1.5 mb-1">
-            <span class="${item._badge.color} text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">${item._badge.text}</span>
-            <span class="text-[11px] text-[#5E4B3C] font-medium truncate">${item.startDate} 開團</span>
+    document.getElementById('upcoming-list').innerHTML = upcoming.map(item => {
+      const hasVideo = Boolean(getFirstVideoUrl(`${item.highlights}\n${item.details}`));
+      return `
+      <div class="bg-[#F5F3F0] rounded-2xl p-3 border border-[#A39182]/30 shadow-2xs space-y-2.5">
+        <div onclick="openItemModal('${item.id}')" class="flex items-center gap-3 cursor-pointer">
+          <img src="${item.images[0] || 'https://placehold.co/200x200/E3DDD5/5E4B3C?text=RoliRosy'}" alt="${item.title}" class="w-14 h-14 rounded-xl object-cover shrink-0 bg-[#E3DDD5]">
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-1.5 mb-1">
+              <span class="${item._badge.color} text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0">${item._badge.text}</span>
+              <span class="text-[11px] text-[#5E4B3C] font-medium truncate">${item.startDate} 開團</span>
+            </div>
+            <h3 class="text-xs sm:text-sm font-black text-[#26211E] line-clamp-1">${item.title}</h3>
+            <p class="text-[11px] text-[#26211E]/70 line-clamp-1 mt-0.5">${item.highlights.replace(/\n/g, ' ')}</p>
           </div>
-          <h3 class="text-xs sm:text-sm font-black text-[#26211E] line-clamp-1">${item.title}</h3>
-          <p class="text-[11px] text-[#26211E]/70 line-clamp-1 mt-0.5">${item.highlights.replace(/\n/g, ' ')}</p>
         </div>
-        <a href="https://reurl.cc/yO47Ql" onclick="trackItemHit('${item.id}')" target="_blank" class="shrink-0 bg-[#06C755] hover:opacity-90 text-white text-xs font-black px-3 py-2 rounded-xl shadow-2xs transition">搶卡位</a>
-      </div>`).join('');
+        <div class="flex items-center gap-2 pt-2 border-t border-[#E3DDD5]/80">
+          <button onclick="openItemModal('${item.id}')" class="flex-1 bg-white hover:bg-[#E3DDD5] text-[#5E4B3C] border border-[#E3DDD5] text-[11px] font-black py-1.5 px-2.5 rounded-xl transition">
+            ${hasVideo ? '🎬 詳情＆預覽影片' : '查看詳情'}
+          </button>
+          <a href="https://reurl.cc/yO47Ql" onclick="trackItemHit('${item.id}')" target="_blank" class="shrink-0 bg-[#06C755] hover:opacity-90 text-white text-[11px] font-black px-3.5 py-1.5 rounded-xl shadow-2xs transition">搶卡位</a>
+        </div>
+      </div>`;
+    }).join('');
   } else {
     upSection.classList.add('hidden');
   }
@@ -467,7 +484,7 @@ function openItemModal(id) {
     <button id="modal-fav-btn" onclick="toggleFavorite('${item.id}', true)" class="w-10 h-10 rounded-xl border ${isFav ? 'border-[#5E4B3C] bg-[#E3DDD5] text-[#5E4B3C]' : 'border-[#E3DDD5] bg-white text-[#A39182]'} flex items-center justify-center text-base transition shrink-0">${isFav ? '🤎' : '🤍'}</button>
     <div class="flex items-center gap-2 flex-1 justify-end">
       ${item.mapUrl ? `<a href="${item.mapUrl}" target="_blank" class="px-3 py-2.5 rounded-xl border border-[#E3DDD5] bg-white hover:bg-[#E3DDD5]/50 text-xs font-bold text-[#5E4B3C] flex items-center gap-1 transition">📍 地圖</a>` : ''}
-      <a href="${item.buyUrl}" onclick="trackItemHit('${item.id}')" target="_blank" class="flex-1 text-center bg-[#5E4B3C] hover:bg-[#26211E] text-[#F5F3F0] text-xs sm:text-sm font-black px-5 py-2.5 rounded-xl shadow-xs transition">${item._status === 'ended' ? '查看原連結' : '立即搶購 / 訂房 ➔'}</a>
+      <a href="${item.buyUrl}" onclick="trackItemHit('${item.id}')" target="_blank" class="flex-1 text-center bg-[#5E4B3C] hover:bg-[#26211E] text-[#F5F3F0] text-xs sm:text-sm font-black px-5 py-2.5 rounded-xl shadow-xs transition">${item._status === 'ended' ? '查看原連結' : (item._status === 'upcoming' ? '搶先看團購頁 ➔' : '立即搶購 / 訂房 ➔')}</a>
     </div>`;
 
   document.getElementById('item-modal').classList.remove('hidden');
