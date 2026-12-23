@@ -8,12 +8,41 @@ let favorites = JSON.parse(localStorage.getItem('rolirosy_favs') || '[]');
 let viewStats = {};
 let activeModalItemId = null, activeBlogPostId = null;
 
+// 自動將網址轉為可點擊的超連結
 function linkifyText(text) {
   if (!text) return '';
   return text.replace(
     /(https?:\/\/[^\s)）\]】]+)/g,
     '<a href="$1" target="_blank" rel="noopener noreferrer" class="underline font-bold text-[#5E4B3C] hover:text-[#26211E] break-all">$1</a>'
   );
+}
+
+// 自動抓出文字中的所有 Instagram Reel / 貼文連結並產生內嵌預覽
+function renderInstagramEmbeds(text) {
+  if (!text) return '';
+  const regex = /https?:\/\/(?:www\.)?instagram\.com\/(?:reel|reels|p)\/([A-Za-z0-9_-]+)/g;
+  const ids = [...new Set([...text.matchAll(regex)].map(m => m[1]))];
+  if (!ids.length) return '';
+
+  return `
+    <div class="mt-4 pt-3.5 border-t border-dashed border-[#E3DDD5] space-y-3">
+      <div class="text-xs font-black text-[#5E4B3C]">🎬 介紹影片預覽</div>
+      <div class="space-y-3">
+        ${ids.map(id => `
+          <div class="w-full rounded-2xl overflow-hidden border border-[#E3DDD5] bg-[#F5F3F0] shadow-xs">
+            <iframe
+              src="https://www.instagram.com/p/${id}/embed/"
+              class="w-full min-h-[480px] border-0"
+              loading="lazy"
+              allowfullscreen
+              scrolling="no"
+              title="Instagram 影片預覽">
+            </iframe>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
 }
 
 function normalizeId(rawId) {
@@ -418,6 +447,8 @@ function openItemModal(id) {
     <button onclick="scrollCarousel('modal', 1)" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#26211E]/55 hover:bg-[#26211E]/80 text-[#F5F3F0] flex items-center justify-center transition">›</button>
     <div class="absolute bottom-2.5 right-3 bg-[#26211E]/65 text-[#F5F3F0] text-[10px] px-2 py-0.5 rounded-full">滑動看更多 (${imgs.length}張)</div>` : '';
 
+  const igEmbedsHtml = renderInstagramEmbeds(`${item.highlights}\n${item.details}`);
+
   document.getElementById('modal-body').innerHTML = `
     <div class="relative"><div id="track-modal" class="carousel-track flex overflow-x-auto no-scrollbar">${slides}</div>${arrows}</div>
     <div class="p-4 sm:p-5">
@@ -429,6 +460,7 @@ function openItemModal(id) {
       </div>
       <div class="text-xs sm:text-sm text-[#26211E]/90 leading-relaxed whitespace-pre-line">${linkifyText(item.highlights)}</div>
       ${item.details ? `<div class="mt-4 pt-3.5 border-t border-dashed border-[#E3DDD5]"><div class="text-xs font-black text-[#5E4B3C] mb-2">📋 詳細規格 / 優惠＆注意事項</div><div class="bg-[#F5F3F0] rounded-2xl p-3.5 text-xs text-[#26211E]/90 leading-relaxed whitespace-pre-line border border-[#E3DDD5]">${linkifyText(item.details)}</div></div>` : ''}
+      ${igEmbedsHtml}
     </div>`;
 
   document.getElementById('modal-footer').innerHTML = `
