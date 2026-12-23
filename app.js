@@ -287,9 +287,9 @@ function processAndRender() {
           </div>
         </div>
         <div class="flex items-center gap-1.5 pt-2 border-t border-[#E3DDD5]/80">
-          <button onclick="openItemModal('${item.id}')" class="flex-1 bg-white hover:bg-[#E3DDD5] text-[#5E4B3C] border border-[#E3DDD5] text-[11px] font-bold py-1.5 px-2 rounded-xl transition truncate">📋 查看詳細說明</button>
-          ${videos.length ? `<button onclick="openVideoModal('${item.id}')" class="flex-1 bg-[#E3DDD5] hover:bg-[#A39182] text-[#26211E] hover:text-white text-[11px] font-black py-1.5 px-2 rounded-xl transition">🎬 影片介紹</button>` : ''}
-          <a href="https://reurl.cc/yO47Ql" onclick="trackItemHit('${item.id}')" target="_blank" class="shrink-0 bg-[#06C755] hover:opacity-90 text-white text-[11px] font-black px-3 py-1.5 rounded-xl shadow-2xs transition">搶卡位</a>
+          <button onclick="openItemModal('${item.id}')" class="flex-1 bg-white hover:bg-[#E3DDD5] text-[#5E4B3C] border border-[#E3DDD5] text-xs sm:text-sm font-black py-2 px-1 rounded-xl leading-tight transition">查看詳細資訊<br>規格與優惠說明</button>
+          ${videos.length ? `<button onclick="openVideoModal('${item.id}')" class="flex-1 bg-[#E3DDD5] hover:bg-[#A39182] text-[#26211E] hover:text-white text-xs sm:text-sm font-black py-2.5 px-1 rounded-xl transition">🎬 影片介紹</button>` : ''}
+          <a href="https://reurl.cc/yO47Ql" onclick="trackItemHit('${item.id}')" target="_blank" class="shrink-0 bg-[#06C755] hover:opacity-90 text-white text-xs sm:text-sm font-black px-3.5 py-2.5 rounded-xl shadow-2xs transition">搶卡位</a>
         </div>
       </div>`;
     }).join('');
@@ -349,10 +349,10 @@ function renderCards() {
             <p class="text-[11px] text-[#26211E]/75 leading-relaxed line-clamp-2 whitespace-pre-line">${item.highlights}</p>
           </div>
           <div class="mt-3 pt-2.5 border-t border-[#E3DDD5]/60 space-y-1.5">
-            <button onclick="openItemModal('${item.id}')" class="w-full py-1.5 px-1 rounded-xl bg-[#F5F3F0] hover:bg-[#E3DDD5] text-[#5E4B3C] border border-[#E3DDD5] text-[11px] font-bold leading-tight transition">查看詳細資訊<br>規格與優惠說明</button>
+            <button onclick="openItemModal('${item.id}')" class="w-full py-2 px-1 rounded-xl bg-[#F5F3F0] hover:bg-[#E3DDD5] text-[#5E4B3C] border border-[#E3DDD5] text-sm sm:text-base font-black leading-tight tracking-wide transition">查看詳細資訊<br>規格與優惠說明</button>
             <div class="flex items-center gap-1.5">
-              ${hasVideo ? `<button onclick="openVideoModal('${item.id}')" class="flex-1 py-2 px-1.5 rounded-xl bg-[#E3DDD5] hover:bg-[#A39182] text-[#26211E] hover:text-white text-[11px] font-black transition truncate">🎬 影片介紹</button>` : ''}
-              <a href="${item.buyUrl}" onclick="trackItemHit('${item.id}')" target="_blank" class="flex-1 text-center bg-[#5E4B3C] hover:bg-[#26211E] text-[#F5F3F0] text-[11px] font-black py-2 px-1.5 rounded-xl shadow-2xs transition truncate">${item._status === 'ended' ? '原連結' : '立即搶購 ➔'}</a>
+              ${hasVideo ? `<button onclick="openVideoModal('${item.id}')" class="flex-1 py-2.5 px-1 rounded-xl bg-[#E3DDD5] hover:bg-[#A39182] text-[#26211E] hover:text-white text-xs sm:text-sm font-black tracking-tight transition truncate">🎬 影片介紹</button>` : ''}
+              <a href="${item.buyUrl}" onclick="trackItemHit('${item.id}')" target="_blank" class="flex-1 text-center bg-[#5E4B3C] hover:bg-[#26211E] text-[#F5F3F0] text-xs sm:text-sm font-black py-2.5 px-1 rounded-xl shadow-2xs tracking-tight transition truncate">${item._status === 'ended' ? '原連結' : '立即搶購 ➔'}</a>
             </div>
           </div>
         </div>
@@ -525,9 +525,9 @@ function openItemModal(id) {
   document.getElementById('modal-footer').innerHTML = `
     <button id="modal-fav-btn" onclick="toggleFavorite('${item.id}', true)" class="w-10 h-10 rounded-xl border ${isFav ? 'border-[#5E4B3C] bg-[#E3DDD5] text-[#5E4B3C]' : 'border-[#E3DDD5] bg-white text-[#A39182]'} flex items-center justify-center text-base transition shrink-0">${isFav ? '🤎' : '🤍'}</button>
     <div class="flex items-center gap-2 flex-1 justify-end">
-      ${item.mapUrl ? `<a href="${item.mapUrl}" target="_blank" class="px-3 py-2.5 rounded-xl border border-[#E3DDD5] bg-white hover:bg-[#E3DDD5]/50 text-xs font-bold text-[#5E4B3C] flex items-center gap-1 transition">📍 地圖</a>` : ''}
-      ${hasVideo ? `<button onclick="openVideoModal('${item.id}')" class="px-3 py-2.5 rounded-xl bg-[#E3DDD5] hover:bg-[#A39182] text-[#26211E] hover:text-white text-xs font-black transition shrink-0">🎬 影片</button>` : ''}
-      <a href="${item.buyUrl}" onclick="trackItemHit('${item.id}')" target="_blank" class="flex-1 text-center bg-[#5E4B3C] hover:bg-[#26211E] text-[#F5F3F0] text-xs sm:text-sm font-black px-5 py-2.5 rounded-xl shadow-xs transition">${item._status === 'ended' ? '查看原連結' : (item._status === 'upcoming' ? '搶先看團購頁 ➔' : '立即搶購 / 訂房 ➔')}</a>
+      ${item.mapUrl ? `<a href="${item.mapUrl}" target="_blank" class="px-3 py-2.5 rounded-xl border border-[#E3DDD5] bg-white hover:bg-[#E3DDD5]/50 text-xs sm:text-sm font-black text-[#5E4B3C] flex items-center gap-1 transition">📍 地圖</a>` : ''}
+      ${hasVideo ? `<button onclick="openVideoModal('${item.id}')" class="px-3 py-2.5 rounded-xl bg-[#E3DDD5] hover:bg-[#A39182] text-[#26211E] hover:text-white text-xs sm:text-sm font-black transition shrink-0">🎬 影片</button>` : ''}
+      <a href="${item.buyUrl}" onclick="trackItemHit('${item.id}')" target="_blank" class="flex-1 text-center bg-[#5E4B3C] hover:bg-[#26211E] text-[#F5F3F0] text-sm sm:text-base font-black px-4 py-2.5 rounded-xl shadow-xs transition">${item._status === 'ended' ? '查看原連結' : (item._status === 'upcoming' ? '搶先看團購頁 ➔' : '立即搶購 / 訂房 ➔')}</a>
     </div>`;
 
   document.getElementById('item-modal').classList.remove('hidden');
