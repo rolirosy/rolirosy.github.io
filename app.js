@@ -349,7 +349,7 @@ function renderCards() {
             <p class="text-[11px] text-[#26211E]/75 leading-relaxed line-clamp-2 whitespace-pre-line">${item.highlights}</p>
           </div>
           <div class="mt-3 pt-2.5 border-t border-[#E3DDD5]/60 space-y-1.5">
-            <button onclick="openItemModal('${item.id}')" class="w-full py-1.5 rounded-xl bg-[#F5F3F0] hover:bg-[#E3DDD5] text-[#5E4B3C] border border-[#E3DDD5] text-[11px] font-bold transition truncate">📋 查看詳細規格與優惠說明</button>
+            <button onclick="openItemModal('${item.id}')" class="w-full py-1.5 px-1 rounded-xl bg-[#F5F3F0] hover:bg-[#E3DDD5] text-[#5E4B3C] border border-[#E3DDD5] text-[11px] font-bold leading-tight transition">查看詳細資訊<br>規格與優惠說明</button>
             <div class="flex items-center gap-1.5">
               ${hasVideo ? `<button onclick="openVideoModal('${item.id}')" class="flex-1 py-2 px-1.5 rounded-xl bg-[#E3DDD5] hover:bg-[#A39182] text-[#26211E] hover:text-white text-[11px] font-black transition truncate">🎬 影片介紹</button>` : ''}
               <a href="${item.buyUrl}" onclick="trackItemHit('${item.id}')" target="_blank" class="flex-1 text-center bg-[#5E4B3C] hover:bg-[#26211E] text-[#F5F3F0] text-[11px] font-black py-2 px-1.5 rounded-xl shadow-2xs transition truncate">${item._status === 'ended' ? '原連結' : '立即搶購 ➔'}</a>
