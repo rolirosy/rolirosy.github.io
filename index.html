@@ -227,7 +227,16 @@
       <div id="blog-modal-footer" class="p-3.5 bg-[#F5F3F0] border-t border-[#E3DDD5] flex items-center justify-end gap-2 shrink-0 hidden"></div>
     </div>
   </div>
-
+<!-- 獨立影片介紹預覽彈窗 -->
+  <div id="video-modal" class="fixed inset-0 z-50 hidden bg-[#26211E]/70 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4" onclick="closeModalOnBackdrop(event, 'video-modal')">
+    <div class="bg-white w-full max-w-lg max-h-[90vh] rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col shadow-2xl border border-[#E3DDD5]">
+      <div class="px-4 py-3 bg-[#F5F3F0] border-b border-[#E3DDD5] flex items-center justify-between shrink-0">
+        <span id="video-modal-title" class="text-sm font-black text-[#26211E] truncate pr-2">🎬 影片介紹</span>
+        <button onclick="closeVideoModal()" class="w-8 h-8 rounded-full bg-[#E3DDD5] hover:bg-[#A39182] text-[#26211E] hover:text-white flex items-center justify-center font-bold text-sm transition shrink-0">✕</button>
+      </div>
+      <div id="video-modal-body" class="overflow-y-auto flex-1 p-4 space-y-4"></div>
+    </div>
+  </div>
   <script src="./app.js"></script>
 </body>
 </html>
