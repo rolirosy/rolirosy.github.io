@@ -8,6 +8,14 @@ let favorites = JSON.parse(localStorage.getItem('rolirosy_favs') || '[]');
 let viewStats = {};
 let activeModalItemId = null, activeBlogPostId = null;
 
+function linkifyText(text) {
+  if (!text) return '';
+  return text.replace(
+    /(https?:\/\/[^\s)）\]】]+)/g,
+    '<a href="$1" target="_blank" rel="noopener noreferrer" class="underline font-bold text-[#5E4B3C] hover:text-[#26211E] break-all">$1</a>'
+  );
+}
+
 function normalizeId(rawId) {
   const s = String(rawId || '').trim();
   return /^\d+$/.test(s) ? String(parseInt(s, 10)) : s;
@@ -356,7 +364,7 @@ function openBlogModal(postId) {
     const t = line.trim();
     const m = t.match(/^\[圖:(.+?)\]$/);
     if (m) return `<figure class="my-3"><img src="${m[1].trim()}" class="w-full rounded-2xl border border-[#E3DDD5] shadow-xs object-cover" loading="lazy"></figure>`;
-    return t === '' ? `<div class="h-2"></div>` : `<p class="text-sm text-[#26211E]/90 leading-relaxed">${t}</p>`;
+    return t === '' ? `<div class="h-2"></div>` : `<p class="text-sm text-[#26211E]/90 leading-relaxed">${linkifyText(t)}</p>`;
   }).join('');
 
   document.getElementById('blog-modal-body').innerHTML = `
@@ -419,8 +427,8 @@ function openItemModal(id) {
         <span class="text-[#A39182]">·</span>
         <span>累積 <strong id="modal-stat-total" class="text-[#26211E] font-mono">${st.total.toLocaleString()}</strong> 次瀏覽</span>
       </div>
-      <div class="text-xs sm:text-sm text-[#26211E]/90 leading-relaxed whitespace-pre-line">${item.highlights}</div>
-      ${item.details ? `<div class="mt-4 pt-3.5 border-t border-dashed border-[#E3DDD5]"><div class="text-xs font-black text-[#5E4B3C] mb-2">📋 詳細規格 / 優惠＆注意事項</div><div class="bg-[#F5F3F0] rounded-2xl p-3.5 text-xs text-[#26211E]/90 leading-relaxed whitespace-pre-line border border-[#E3DDD5]">${item.details}</div></div>` : ''}
+      <div class="text-xs sm:text-sm text-[#26211E]/90 leading-relaxed whitespace-pre-line">${linkifyText(item.highlights)}</div>
+      ${item.details ? `<div class="mt-4 pt-3.5 border-t border-dashed border-[#E3DDD5]"><div class="text-xs font-black text-[#5E4B3C] mb-2">📋 詳細規格 / 優惠＆注意事項</div><div class="bg-[#F5F3F0] rounded-2xl p-3.5 text-xs text-[#26211E]/90 leading-relaxed whitespace-pre-line border border-[#E3DDD5]">${linkifyText(item.details)}</div></div>` : ''}
     </div>`;
 
   document.getElementById('modal-footer').innerHTML = `
