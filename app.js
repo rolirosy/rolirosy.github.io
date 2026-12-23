@@ -28,32 +28,29 @@ function getInstagramVideos(text) {
   return [...map.entries()].map(([id, url]) => ({ id, url }));
 }
 
-// 自動產生詳情彈窗內的 Instagram 影片預覽區塊
-function renderInstagramEmbeds(text) {
+// 產生高點擊率、不會失效的影片預覽卡片（取代易被封鎖的 iframe）
+function renderVideoPreviewCards(text, coverImg, title) {
   const videos = getInstagramVideos(text);
   if (!videos.length) return '';
+  const thumb = coverImg || 'https://placehold.co/800x450/E3DDD5/5E4B3C?text=RoliRosy+Video';
 
   return `
     <div class="mt-4 pt-3.5 border-t border-dashed border-[#E3DDD5] space-y-3">
-      <div class="text-xs font-black text-[#5E4B3C]">🎬 介紹影片預覽</div>
+      <div class="text-xs font-black text-[#5E4B3C]">🎬 介紹影片（點擊前往 Instagram 觀看）</div>
       <div class="space-y-3">
         ${videos.map((v, idx) => `
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-[11px] font-bold text-[#5E4B3C]">影片 ${videos.length > 1 ? idx + 1 : ''}</span>
-              <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold underline text-[#5E4B3C] hover:text-[#26211E]">在 Instagram 開啟 ➔</a>
+          <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="group block relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-[#E3DDD5] bg-[#26211E] shadow-xs">
+            <img src="${thumb}" alt="${title} 影片預覽 ${idx + 1}" class="w-full h-full object-cover opacity-80 group-hover:opacity-65 group-hover:scale-105 transition duration-300" loading="lazy">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#26211E]/85 via-[#26211E]/25 to-transparent flex flex-col items-center justify-center p-4 text-center">
+              <div class="w-12 h-12 rounded-full bg-white/95 text-[#26211E] flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                <svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <span class="mt-2.5 text-xs sm:text-sm font-black text-white tracking-wide">
+                點此觀看介紹影片 ${videos.length > 1 ? idx + 1 : ''} ➔
+              </span>
+              <span class="mt-0.5 text-[10px] font-bold text-[#E3DDD5]">前往 Instagram 播放</span>
             </div>
-            <div class="w-full rounded-2xl overflow-hidden border border-[#E3DDD5] bg-[#F5F3F0] shadow-xs">
-              <iframe
-                src="https://www.instagram.com/p/${v.id}/embed/"
-                class="w-full min-h-[480px] border-0"
-                loading="lazy"
-                allowfullscreen
-                scrolling="no"
-                title="Instagram 影片預覽">
-              </iframe>
-            </div>
-          </div>
+          </a>
         `).join('')}
       </div>
     </div>
@@ -369,25 +366,22 @@ function openVideoModal(id) {
   const videos = getInstagramVideos(`${item.highlights}\n${item.details}`);
   if (!videos.length) return;
 
+  const thumb = item.images[0] || 'https://placehold.co/800x450/E3DDD5/5E4B3C?text=RoliRosy+Video';
   trackItemHit(`video_${id}`);
   document.getElementById('video-modal-title').textContent = `🎬 ${item.title}`;
   document.getElementById('video-modal-body').innerHTML = videos.map((v, idx) => `
-    <div class="space-y-2">
-      <div class="flex items-center justify-between gap-2">
-        <span class="text-xs font-black text-[#5E4B3C]">影片 ${videos.length > 1 ? idx + 1 : ''}</span>
-        <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold underline text-[#5E4B3C] hover:text-[#26211E]">在 Instagram 開啟 ➔</a>
+    <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="group block relative w-full aspect-[16/9] rounded-2xl overflow-hidden border border-[#E3DDD5] bg-[#26211E] shadow-xs">
+      <img src="${thumb}" alt="${item.title} 影片預覽 ${idx + 1}" class="w-full h-full object-cover opacity-80 group-hover:opacity-65 group-hover:scale-105 transition duration-300" loading="lazy">
+      <div class="absolute inset-0 bg-gradient-to-t from-[#26211E]/85 via-[#26211E]/25 to-transparent flex flex-col items-center justify-center p-4 text-center">
+        <div class="w-12 h-12 rounded-full bg-white/95 text-[#26211E] flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+          <svg class="w-5 h-5 fill-current ml-0.5" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </div>
+        <span class="mt-2.5 text-xs sm:text-sm font-black text-white tracking-wide">
+          點此觀看介紹影片 ${videos.length > 1 ? idx + 1 : ''} ➔
+        </span>
+        <span class="mt-0.5 text-[10px] font-bold text-[#E3DDD5]">前往 Instagram 播放</span>
       </div>
-      <div class="w-full rounded-2xl overflow-hidden border border-[#E3DDD5] bg-[#F5F3F0] shadow-xs">
-        <iframe
-          src="https://www.instagram.com/p/${v.id}/embed/"
-          class="w-full min-h-[480px] border-0"
-          loading="lazy"
-          allowfullscreen
-          scrolling="no"
-          title="Instagram 影片預覽">
-        </iframe>
-      </div>
-    </div>
+    </a>
   `).join('');
 
   document.getElementById('video-modal').classList.remove('hidden');
@@ -501,7 +495,7 @@ function openItemModal(id) {
   const isFav = favorites.includes(id);
   const imgs = item.images.length ? item.images : ['https://placehold.co/800x500/E3DDD5/5E4B3C?text=RoliRosy'];
   const hasVideo = getInstagramVideos(`${item.highlights}\n${item.details}`).length > 0;
-  const igEmbedsHtml = renderInstagramEmbeds(`${item.highlights}\n${item.details}`);
+  const videoCardsHtml = renderVideoPreviewCards(`${item.highlights}\n${item.details}`, imgs[0], item.title);
 
   const badgeEl = document.getElementById('modal-badge');
   badgeEl.className = `${item._badge.color} text-[11px] font-bold px-2.5 py-0.5 rounded-full`;
@@ -525,7 +519,7 @@ function openItemModal(id) {
       </div>
       <div class="text-xs sm:text-sm text-[#26211E]/90 leading-relaxed whitespace-pre-line">${linkifyText(item.highlights)}</div>
       ${item.details ? `<div class="mt-4 pt-3.5 border-t border-dashed border-[#E3DDD5]"><div class="text-xs font-black text-[#5E4B3C] mb-2">📋 詳細規格 / 優惠＆注意事項</div><div class="bg-[#F5F3F0] rounded-2xl p-3.5 text-xs text-[#26211E]/90 leading-relaxed whitespace-pre-line border border-[#E3DDD5]">${linkifyText(item.details)}</div></div>` : ''}
-      ${igEmbedsHtml}
+      ${videoCardsHtml}
     </div>`;
 
   document.getElementById('modal-footer').innerHTML = `
