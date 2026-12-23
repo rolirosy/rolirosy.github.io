@@ -17,39 +17,15 @@ function linkifyText(text) {
   );
 }
 
-// 自動抓出文字中的所有 Instagram Reel / 貼文連結並產生內嵌預覽
-function renderInstagramEmbeds(text) {
-  if (!text) return '';
-  const regex = /https?:\/\/(?:www\.)?instagram\.com\/(?:reel|reels|p)\/([A-Za-z0-9_-]+)/g;
-  const ids = [...new Set([...text.matchAll(regex)].map(m => m[1]))];
-  if (!ids.length) return '';
-
-  return `
-    <div class="mt-4 pt-3.5 border-t border-dashed border-[#E3DDD5] space-y-3">
-      <div class="text-xs font-black text-[#5E4B3C]">🎬 介紹影片預覽</div>
-      <div class="space-y-3">
-        ${ids.map(id => `
-          <div class="w-full rounded-2xl overflow-hidden border border-[#E3DDD5] bg-[#F5F3F0] shadow-xs">
-            <iframe
-              src="https://www.instagram.com/p/${id}/embed/"
-              class="w-full min-h-[480px] border-0"
-              loading="lazy"
-              allowfullscreen
-              scrolling="no"
-              title="Instagram 影片預覽">
-            </iframe>
-          </div>
-        `).join('')}
-      </div>
-    </div>
-  `;
-}
-
-// 取得文字中第一個 Instagram 影片連結（給預告區快速按鈕用）
-function getFirstVideoUrl(text) {
-  if (!text) return '';
-  const match = text.match(/https?:\/\/(?:www\.)?instagram\.com\/(?:reel|reels|p)\/[A-Za-z0-9_-]+\/?/);
-  return match ? match[0] : '';
+// 取得文字中所有 Instagram 影片／貼文 ID 與完整網址
+function getInstagramVideos(text) {
+  if (!text) return [];
+  const regex = /https?:\/\/(?:www\.)?instagram\.com\/(?:reel|reels|p)\/([A-Za-z0-9_-]+)\/?/g;
+  const map = new Map();
+  for (const m of text.matchAll(regex)) {
+    if (!map.has(m[1])) map.set(m[1], m[0]);
+  }
+  return [...map.entries()].map(([id, url]) => ({ id, url }));
 }
 
 function normalizeId(rawId) {
@@ -267,7 +243,7 @@ function processAndRender() {
     upSection.classList.remove('hidden');
     document.getElementById('count-upcoming').textContent = upcoming.length;
     document.getElementById('upcoming-list').innerHTML = upcoming.map(item => {
-      const hasVideo = Boolean(getFirstVideoUrl(`${item.highlights}\n${item.details}`));
+      const videos = getInstagramVideos(`${item.highlights}\n${item.details}`);
       return `
       <div class="bg-[#F5F3F0] rounded-2xl p-3 border border-[#A39182]/30 shadow-2xs space-y-2.5">
         <div onclick="openItemModal('${item.id}')" class="flex items-center gap-3 cursor-pointer">
@@ -281,11 +257,10 @@ function processAndRender() {
             <p class="text-[11px] text-[#26211E]/70 line-clamp-1 mt-0.5">${item.highlights.replace(/\n/g, ' ')}</p>
           </div>
         </div>
-        <div class="flex items-center gap-2 pt-2 border-t border-[#E3DDD5]/80">
-          <button onclick="openItemModal('${item.id}')" class="flex-1 bg-white hover:bg-[#E3DDD5] text-[#5E4B3C] border border-[#E3DDD5] text-[11px] font-black py-1.5 px-2.5 rounded-xl transition">
-            ${hasVideo ? '🎬 詳情＆預覽影片' : '查看詳情'}
-          </button>
-          <a href="https://reurl.cc/yO47Ql" onclick="trackItemHit('${item.id}')" target="_blank" class="shrink-0 bg-[#06C755] hover:opacity-90 text-white text-[11px] font-black px-3.5 py-1.5 rounded-xl shadow-2xs transition">搶卡位</a>
+        <div class="flex items-center gap-1.5 pt-2 border-t border-[#E3DDD5]/80">
+          <button onclick="openItemModal('${item.id}')" class="flex-1 bg-white hover:bg-[#E3DDD5] text-[#5E4B3C] border border-[#E3DDD5] text-[11px] font-bold py-1.5 px-2 rounded-xl transition">詳情</button>
+          ${videos.length ? `<button onclick="openVideoModal('${item.id}')" class="flex-1 bg-[#E3DDD5] hover:bg-[#A39182] text-[#26211E] hover:text-white text-[11px] font-black py-1.5 px-2 rounded-xl transition">🎬 影片介紹</button>` : ''}
+          <a href="https://reurl.cc/yO47Ql" onclick="trackItemHit('${item.id}')" target="_blank" class="shrink-0 bg-[#06C755] hover:opacity-90 text-white text-[11px] font-black px-3 py-1.5 rounded-xl shadow-2xs transition">搶卡位</a>
         </div>
       </div>`;
     }).join('');
@@ -326,6 +301,7 @@ function renderCards() {
     const isFav = favorites.includes(item.id);
     const st = getItemStats(item.id);
     const img = item.images[0] || 'https://placehold.co/600x600/E3DDD5/5E4B3C?text=RoliRosy';
+    const hasVideo = getInstagramVideos(`${item.highlights}\n${item.details}`).length > 0;
     return `
       <article class="bg-white rounded-2xl overflow-hidden border ${item.isPinned ? 'border-[#5E4B3C] ring-1 ring-[#5E4B3C]/20' : 'border-[#E3DDD5]'} shadow-xs hover:shadow-md transition flex flex-col">
         <div onclick="openItemModal('${item.id}')" class="relative aspect-square bg-[#E3DDD5]/40 cursor-pointer overflow-hidden group">
@@ -343,13 +319,53 @@ function renderCards() {
             <h2 class="text-xs sm:text-sm font-black text-[#26211E] leading-snug line-clamp-2 mb-1.5">${item.title}</h2>
             <p class="text-[11px] text-[#26211E]/75 leading-relaxed line-clamp-2 whitespace-pre-line">${item.highlights}</p>
           </div>
-          <div class="mt-3 pt-2.5 border-t border-[#E3DDD5]/60 flex items-center gap-1.5">
-            <button onclick="openItemModal('${item.id}')" class="px-2.5 py-2 rounded-xl bg-[#F5F3F0] hover:bg-[#E3DDD5] text-[#5E4B3C] border border-[#E3DDD5] text-[11px] font-bold transition shrink-0">詳情</button>
-            <a href="${item.buyUrl}" onclick="trackItemHit('${item.id}')" target="_blank" class="flex-1 text-center bg-[#5E4B3C] hover:bg-[#26211E] text-[#F5F3F0] text-[11px] font-black py-2 px-2 rounded-xl shadow-2xs transition truncate">${item._status === 'ended' ? '原連結' : '立即搶購 ➔'}</a>
+          <div class="mt-3 pt-2.5 border-t border-[#E3DDD5]/60 space-y-1.5">
+            <button onclick="openItemModal('${item.id}')" class="w-full py-1.5 rounded-xl bg-[#F5F3F0] hover:bg-[#E3DDD5] text-[#5E4B3C] border border-[#E3DDD5] text-[11px] font-bold transition">詳情</button>
+            <div class="flex items-center gap-1.5">
+              ${hasVideo ? `<button onclick="openVideoModal('${item.id}')" class="flex-1 py-2 px-1.5 rounded-xl bg-[#E3DDD5] hover:bg-[#A39182] text-[#26211E] hover:text-white text-[11px] font-black transition truncate">🎬 影片介紹</button>` : ''}
+              <a href="${item.buyUrl}" onclick="trackItemHit('${item.id}')" target="_blank" class="flex-1 text-center bg-[#5E4B3C] hover:bg-[#26211E] text-[#F5F3F0] text-[11px] font-black py-2 px-1.5 rounded-xl shadow-2xs transition truncate">${item._status === 'ended' ? '原連結' : '立即搶購 ➔'}</a>
+            </div>
           </div>
         </div>
       </article>`;
   }).join('');
+}
+
+function openVideoModal(id) {
+  const item = allItems.find(i => i.id === id);
+  if (!item) return;
+  const videos = getInstagramVideos(`${item.highlights}\n${item.details}`);
+  if (!videos.length) return;
+
+  trackItemHit(`video_${id}`);
+  document.getElementById('video-modal-title').textContent = `🎬 ${item.title}`;
+  document.getElementById('video-modal-body').innerHTML = videos.map((v, idx) => `
+    <div class="space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-xs font-black text-[#5E4B3C]">影片 ${videos.length > 1 ? idx + 1 : ''}</span>
+        <a href="${v.url}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold underline text-[#5E4B3C] hover:text-[#26211E]">在 Instagram 開啟 ➔</a>
+      </div>
+      <div class="w-full rounded-2xl overflow-hidden border border-[#E3DDD5] bg-[#F5F3F0] shadow-xs">
+        <iframe
+          src="https://www.instagram.com/p/${v.id}/embed/"
+          class="w-full min-h-[480px] border-0"
+          loading="lazy"
+          allowfullscreen
+          scrolling="no"
+          title="Instagram 影片預覽">
+        </iframe>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('video-modal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeVideoModal() {
+  document.getElementById('video-modal').classList.add('hidden');
+  document.getElementById('video-modal-body').innerHTML = '';
+  document.body.style.overflow = '';
 }
 
 function renderBlogCategories() {
@@ -452,6 +468,7 @@ function openItemModal(id) {
   const st = getItemStats(id);
   const isFav = favorites.includes(id);
   const imgs = item.images.length ? item.images : ['https://placehold.co/800x500/E3DDD5/5E4B3C?text=RoliRosy'];
+  const hasVideo = getInstagramVideos(`${item.highlights}\n${item.details}`).length > 0;
 
   const badgeEl = document.getElementById('modal-badge');
   badgeEl.className = `${item._badge.color} text-[11px] font-bold px-2.5 py-0.5 rounded-full`;
@@ -464,8 +481,6 @@ function openItemModal(id) {
     <button onclick="scrollCarousel('modal', 1)" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[#26211E]/55 hover:bg-[#26211E]/80 text-[#F5F3F0] flex items-center justify-center transition">›</button>
     <div class="absolute bottom-2.5 right-3 bg-[#26211E]/65 text-[#F5F3F0] text-[10px] px-2 py-0.5 rounded-full">滑動看更多 (${imgs.length}張)</div>` : '';
 
-  const igEmbedsHtml = renderInstagramEmbeds(`${item.highlights}\n${item.details}`);
-
   document.getElementById('modal-body').innerHTML = `
     <div class="relative"><div id="track-modal" class="carousel-track flex overflow-x-auto no-scrollbar">${slides}</div>${arrows}</div>
     <div class="p-4 sm:p-5">
@@ -477,13 +492,13 @@ function openItemModal(id) {
       </div>
       <div class="text-xs sm:text-sm text-[#26211E]/90 leading-relaxed whitespace-pre-line">${linkifyText(item.highlights)}</div>
       ${item.details ? `<div class="mt-4 pt-3.5 border-t border-dashed border-[#E3DDD5]"><div class="text-xs font-black text-[#5E4B3C] mb-2">📋 詳細規格 / 優惠＆注意事項</div><div class="bg-[#F5F3F0] rounded-2xl p-3.5 text-xs text-[#26211E]/90 leading-relaxed whitespace-pre-line border border-[#E3DDD5]">${linkifyText(item.details)}</div></div>` : ''}
-      ${igEmbedsHtml}
     </div>`;
 
   document.getElementById('modal-footer').innerHTML = `
     <button id="modal-fav-btn" onclick="toggleFavorite('${item.id}', true)" class="w-10 h-10 rounded-xl border ${isFav ? 'border-[#5E4B3C] bg-[#E3DDD5] text-[#5E4B3C]' : 'border-[#E3DDD5] bg-white text-[#A39182]'} flex items-center justify-center text-base transition shrink-0">${isFav ? '🤎' : '🤍'}</button>
     <div class="flex items-center gap-2 flex-1 justify-end">
       ${item.mapUrl ? `<a href="${item.mapUrl}" target="_blank" class="px-3 py-2.5 rounded-xl border border-[#E3DDD5] bg-white hover:bg-[#E3DDD5]/50 text-xs font-bold text-[#5E4B3C] flex items-center gap-1 transition">📍 地圖</a>` : ''}
+      ${hasVideo ? `<button onclick="openVideoModal('${item.id}')" class="px-3 py-2.5 rounded-xl bg-[#E3DDD5] hover:bg-[#A39182] text-[#26211E] hover:text-white text-xs font-black transition shrink-0">🎬 影片</button>` : ''}
       <a href="${item.buyUrl}" onclick="trackItemHit('${item.id}')" target="_blank" class="flex-1 text-center bg-[#5E4B3C] hover:bg-[#26211E] text-[#F5F3F0] text-xs sm:text-sm font-black px-5 py-2.5 rounded-xl shadow-xs transition">${item._status === 'ended' ? '查看原連結' : (item._status === 'upcoming' ? '搶先看團購頁 ➔' : '立即搶購 / 訂房 ➔')}</a>
     </div>`;
 
@@ -498,7 +513,11 @@ function closeItemModal() {
 }
 
 function closeModalOnBackdrop(e, modalId) {
-  if (e.target.id === modalId) modalId === 'item-modal' ? closeItemModal() : closeBlogModal();
+  if (e.target.id === modalId) {
+    if (modalId === 'item-modal') closeItemModal();
+    if (modalId === 'blog-modal') closeBlogModal();
+    if (modalId === 'video-modal') closeVideoModal();
+  }
 }
 
 function switchStatusTab(tab) {
